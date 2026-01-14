@@ -1,0 +1,442 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Ben Chislett - Resume</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Times New Roman', serif;
+            line-height: 1.3;
+            color: #000;
+            background: white;
+            font-size: 10.5pt;
+        }
+
+        .resume-container {
+            max-width: 8.5in;
+            margin: 0 auto;
+            padding: 0.5in;
+            background: white;
+            min-height: 11in;
+        }
+
+        .header {
+            text-align: center;
+            border-bottom: 2px solid #000;
+            padding-bottom: 15pt;
+            margin-bottom: 20pt;
+        }
+
+        .name {
+            font-size: 24pt;
+            font-weight: bold;
+            margin-bottom: 8pt;
+            letter-spacing: 2pt;
+        }
+
+        .contact-info {
+            font-size: 11pt;
+            margin-bottom: 8pt;
+        }
+
+        .contact-line {
+            margin: 2pt 0;
+        }
+
+        .objective {
+            font-style: italic;
+            font-size: 10pt;
+            margin-top: 8pt;
+        }
+
+        .section {
+            margin-bottom: 14pt;
+        }
+
+        .section-title {
+            font-size: 14pt;
+            font-weight: bold;
+            text-transform: uppercase;
+            border-bottom: 1px solid #000;
+            margin-bottom: 10pt;
+            padding-bottom: 2pt;
+        }
+
+        .experience-item, .education-item {
+            margin-bottom: 8pt;
+            page-break-inside: avoid;
+        }
+
+        .job-header {
+            margin-bottom: 4pt;
+        }
+
+        .job-title {
+            font-weight: bold;
+            font-size: 12pt;
+            display: inline;
+        }
+
+        .company {
+            font-weight: bold;
+            font-style: italic;
+            display: inline;
+            margin-left: 8pt;
+        }
+
+        .date {
+            float: right;
+            font-weight: bold;
+        }
+
+        .responsibilities {
+            margin-left: 15pt;
+            margin-top: 4pt;
+        }
+
+        .responsibilities li {
+            margin-bottom: 1pt;
+            text-align: justify;
+        }
+
+        .skills-container {
+            display: flex;
+            justify-content: space-between;
+            gap: 20pt;
+        }
+
+        .skill-column {
+            flex: 1;
+        }
+
+        .skill-category {
+            margin-bottom: 10pt;
+        }
+
+        .skill-category h4 {
+            font-weight: bold;
+            font-size: 11pt;
+            margin-bottom: 4pt;
+            text-decoration: underline;
+        }
+
+        .skill-category ul {
+            margin-left: 15pt;
+        }
+
+        .skill-category li {
+            margin-bottom: 1pt;
+        }
+
+        .interests-section {
+            font-size: 10pt;
+        }
+
+        .interests-content {
+            margin-top: 4pt;
+            text-align: left;
+        }
+
+        .references {
+            text-align: center;
+            font-style: italic;
+            margin-top: 15pt;
+            font-size: 10pt;
+        }
+
+        .download-btn {
+            position: fixed;
+            top: 10px;
+            right: 10px;
+            background: #007acc;
+            color: white;
+            padding: 8px 16px;
+            border: none;
+            border-radius: 4px;
+            cursor: pointer;
+            font-size: 12px;
+            font-weight: bold;
+            z-index: 1000;
+        }
+
+        .download-btn:hover {
+            background: #005fa3;
+        }
+
+        @media print {
+            @page {
+                margin: 0.5in;
+                size: letter;
+            }
+
+            body {
+                margin: 0;
+                padding: 0;
+                font-size: 10pt;
+                -webkit-print-color-adjust: exact;
+                print-color-adjust: exact;
+            }
+
+            .resume-container {
+                margin: 0;
+                padding: 0.2in;
+                max-width: none;
+                width: 100%;
+                min-height: auto;
+            }
+
+            .download-btn {
+                display: none;
+            }
+
+            /* Hide browser headers/footers */
+            html {
+                margin: 0;
+                padding: 0;
+            }
+
+            .header {
+                padding-bottom: 12pt;
+                margin-bottom: 16pt;
+            }
+
+            .name {
+                font-size: 22pt;
+            }
+
+            .section {
+                margin-bottom: 14pt;
+            }
+
+            .section-title {
+                font-size: 13pt;
+            }
+
+            .experience-item, .education-item {
+                margin-bottom: 10pt;
+            }
+
+            .skills-container {
+                gap: 15pt;
+            }
+
+            /* Force single page if possible */
+            .page-break-avoid {
+                page-break-inside: avoid;
+            }
+        }
+
+        @media screen {
+            body {
+                background: #f5f5f5;
+                padding: 20px;
+            }
+
+            .resume-container {
+                box-shadow: 0 0 20px rgba(0,0,0,0.1);
+            }
+        }
+
+        /* Compact layout adjustments */
+        .compact .section {
+            margin-bottom: 14pt;
+        }
+
+        .compact .experience-item, .compact .education-item {
+            margin-bottom: 8pt;
+        }
+    </style>
+</head>
+<body>
+    <button class="download-btn" onclick="window.print()">📄 Print/Save PDF</button>
+
+    <div class="resume-container compact">
+        <div class="header">
+            <h1 class="name">BEN CHISLETT</h1>
+            <div class="contact-info">
+                <div class="contact-line">32 Russell Street, St. John's, NL A1A 4E9</div>
+                <div class="contact-line">(709) 689-2373 • benchislett@gmail.com</div>
+            </div>
+            <div class="objective">
+                <strong>Software Developer - Available Immediately</strong><br>
+                Computer Engineering Graduate | C++ & Graphics Development | High-Performance Systems
+            </div>
+        </div>
+
+        <div class="section">
+            <h2 class="section-title">Education</h2>
+
+            <div class="education-item page-break-avoid">
+                <div class="job-header">
+                    <span class="job-title">Bachelor of Computer Engineering</span>
+                    <span class="company">Memorial University of Newfoundland</span>
+                    <span class="date">2020 - Apr 2025</span>
+                </div>
+                <p style="margin-left: 15pt; margin-top: 2pt;">Faculty of Engineering and Applied Science - Class of 2025<br>
+                Relevant Coursework: Software Engineering, Computer Graphics, Real-Time Systems, Data Structures & Algorithms</p>
+            </div>
+            <div class="education-item page-break-avoid">
+                <div class="job-header">
+                    <span class="job-title">High School Diploma with Honors</span>
+                    <span class="company">Holy Heart High School</span>
+                    <span class="date">2017 - 2020</span>
+                </div>
+                <p style="margin-left: 15pt; margin-top: 2pt;">Completed French Immersion Certificate - Bilingual (English & French)</p>
+            </div>
+        </div>
+
+        <div class="section">
+            <h2 class="section-title">Professional Experience</h2>
+
+            <div class="experience-item page-break-avoid">
+                <div class="job-header">
+                    <span class="job-title">Cloud Development Student</span>
+                    <span class="company">Mysa Smart Thermostats</span>
+                    <span class="date">Sept - Dec 2024</span>
+                </div>
+                <ul class="responsibilities">
+                    <li>Developed backend services and APIs using TypeScript/JavaScript with focus on performance and scalability</li>
+                    <li>Created monitoring metrics and dashboards to track system health and resource utilization</li>
+                    <li>Collaborated with cross-functional teams in Agile environment; delivered features in multiple phases</li>
+                </ul>
+            </div>
+
+            <div class="experience-item page-break-avoid">
+                <div class="job-header">
+                    <span class="job-title">Software Engineering Student</span>
+                    <span class="company">Lockheed Martin Canada</span>
+                    <span class="date">Jan - Apr 2024</span>
+                </div>
+                <ul class="responsibilities">
+                    <li>Developed Java backend applications interacting with multiple distributed system components</li>
+                    <li>Debugged complex issues across large codebase; provided feedback through code reviews</li>
+                    <li>Supported system operations and availability; participated in on-call rotation and incident response</li>
+                </ul>
+            </div>
+
+            <div class="experience-item page-break-avoid">
+                <div class="job-header">
+                    <span class="job-title">Automation and Robotics Co-op Student</span>
+                    <span class="company">Enginuity Inc.</span>
+                    <span class="date">Sept - Dec 2022</span>
+                </div>
+                <ul class="responsibilities">
+                    <li>Built SQL databases and analyzed system data to identify optimization opportunities</li>
+                    <li>Developed backend applications integrating multiple systems and services</li>
+                    <li>Used Git for version control; collaborated with distributed team on technical solutions</li>
+                </ul>
+            </div>
+
+            <div class="experience-item page-break-avoid">
+                <div class="job-header">
+                    <span class="job-title">Game Developer Co-op</span>
+                    <span class="company">STEMWorld Educational Services Inc.</span>
+                    <span class="date">Jan - Apr 2022</span>
+                </div>
+                <ul class="responsibilities">
+                    <li>Developed educational video game in C# using Unity engine; implemented 3D world design and gameplay mechanics</li>
+                    <li>Created 3D models and assets; integrated object-oriented programming principles for game systems</li>
+                    <li>Managed project planning and timelines; collaborated remotely with team on game design and development</li>
+                </ul>
+            </div>
+        </div>
+
+        <div class="section">
+            <h2 class="section-title">Technical Skills</h2>
+            <div class="skills-container">
+                <div class="skill-column">
+                    <div class="skill-category">
+                        <h4>Programming Languages</h4>
+                        <ul>
+                            <li><strong>C++ (Proficient)</strong></li>
+                            <li>C# (Unity, Game Development)</li>
+                            <li>Python</li>
+                            <li>HLSL/GLSL (Familiar)</li>
+                            <li>Java & TypeScript</li>
+                        </ul>
+                    </div>
+                    <div class="skill-category">
+                        <h4>Graphics & Game Development</h4>
+                        <ul>
+                            <li>Unity Engine (Game Development)</li>
+                            <li>3D Modeling & Design</li>
+                            <li>Graphics Processing</li>
+                            <li>Real-Time Rendering</li>
+                            <li>OpenGL/DirectX (Exposure)</li>
+                        </ul>
+                    </div>
+                </div>
+                <div class="skill-column">
+                    <div class="skill-category">
+                        <h4>Development Practices</h4>
+                        <ul>
+                            <li>Performance Optimization</li>
+                            <li>Testing & Automation Frameworks</li>
+                            <li>Git Version Control</li>
+                            <li>Debugging Complex Systems</li>
+                            <li>Agile Development</li>
+                        </ul>
+                    </div>
+                    <div class="skill-category">
+                        <h4>Software Architecture</h4>
+                        <ul>
+                            <li>Object-Oriented Programming</li>
+                            <li>Cross-Platform Compatibility</li>
+                            <li>Software Tools & Frameworks</li>
+                            <li>Technical Specifications</li>
+                        </ul>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <div class="section">
+            <h2 class="section-title">Core Competencies</h2>
+            <ul class="responsibilities">
+                <li><strong>Innovation & Problem-Solving:</strong> Passionate about tackling complex technical challenges and pushing boundaries in graphics and software development</li>
+                <li><strong>Performance Excellence:</strong> Strong understanding of performance optimization, scalability, and software quality best practices</li>
+                <li><strong>Startup Mindset:</strong> Self-motivated and adaptable; thrives in fast-paced environments with autonomy to explore new ideas</li>
+                <li><strong>Cross-Functional Collaboration:</strong> Proven ability to work with diverse teams including engineers and stakeholders to deliver innovative solutions</li>
+            </ul>
+        </div>
+
+        <div class="section">
+            <h2 class="section-title">Projects & Additional Experience</h2>
+
+            <div class="experience-item page-break-avoid">
+                <div class="job-header">
+                    <span class="job-title">FitLens - Capstone Project</span>
+                    <span class="date">2024 - 2025</span>
+                </div>
+                <ul class="responsibilities">
+                    <li>Built real-time graphics processing system in C++ handling 3D depth camera SDK integration (Orbbec, Azure Kinect)</li>
+                    <li>Developed high-performance multi-threaded architecture to process large volumes of rendered sensor data and body tracking</li>
+                    <li>Implemented automated testing frameworks and debugging tools; created TypeScript/React desktop application (Electron)</li>
+                </ul>
+            </div>
+
+            <div class="experience-item page-break-avoid">
+                <div class="job-header">
+                    <span class="job-title">Bartender/Server</span>
+                    <span class="company">Quidi Vidi Brewery</span>
+                    <span class="date">May 2023 - Sept 2024</span>
+                </div>
+                <ul class="responsibilities">
+                    <li>Demonstrated adaptability and problem-solving under pressure while managing shifting priorities</li>
+                </ul>
+            </div>
+        </div>
+
+        <div class="references">
+            References available upon request
+        </div>
+    </div>
+</body>
+</html>
