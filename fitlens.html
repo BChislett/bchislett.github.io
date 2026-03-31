@@ -156,6 +156,23 @@
             box-shadow: 0 10px 30px rgba(0,0,0,0.15);
         }
 
+        /* Image placeholder styling */
+        .image-placeholder {
+            width: 100%;
+            max-width: 900px;
+            height: 500px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            margin: 0 auto;
+            border-radius: 10px;
+            box-shadow: 0 10px 30px rgba(0,0,0,0.15);
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            color: white;
+            font-size: 1.2rem;
+            font-weight: 500;
+        }
+
         /* Overview */
         .overview-grid {
             display: grid;
@@ -234,8 +251,8 @@
 
         .feature-card h3 {
             color: var(--primary-color);
-            margin-bottom: 0.75rem;
-            font-size: 1.2rem;
+            margin-bottom: 1rem;
+            font-size: 1.3rem;
         }
 
         .feature-card p {
@@ -243,35 +260,119 @@
             line-height: 1.7;
         }
 
+        /* Technical Specs Section */
+        .tech-specs-section {
+            background: var(--white);
+        }
+
+        .specs-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 1.5rem;
+            margin-top: 2rem;
+        }
+
+        .spec-card {
+            background: var(--light-bg);
+            padding: 1.5rem;
+            border-radius: 8px;
+            border-left: 4px solid var(--secondary-color);
+        }
+
+        .spec-card h4 {
+            color: var(--primary-color);
+            margin-bottom: 0.5rem;
+            font-size: 1.1rem;
+        }
+
+        .spec-card p {
+            color: var(--text-color);
+            font-size: 0.95rem;
+        }
+
         /* Architecture */
         .architecture-list {
             list-style: none;
-            margin-top: 1.5rem;
+            margin-top: 2rem;
         }
 
         .architecture-list li {
-            padding: 1rem 1.5rem;
-            margin-bottom: 1rem;
             background: var(--light-bg);
+            padding: 1.5rem;
+            margin-bottom: 1rem;
             border-radius: 8px;
             border-left: 4px solid var(--secondary-color);
+            line-height: 1.8;
+        }
+
+        .architecture-list strong {
+            color: var(--primary-color);
+            font-size: 1.1rem;
+        }
+
+        /* System Components Section */
+        .components-section {
+            background: var(--light-bg);
+        }
+
+        .component-item {
+            background: var(--white);
+            padding: 2rem;
+            margin-bottom: 2rem;
+            border-radius: 10px;
+            box-shadow: 0 5px 15px rgba(0,0,0,0.1);
+        }
+
+        .component-item h3 {
+            color: var(--primary-color);
+            margin-bottom: 1rem;
+            font-size: 1.4rem;
+        }
+
+        .component-item ul {
+            margin-left: 1.5rem;
+            margin-top: 1rem;
+        }
+
+        .component-item li {
+            margin-bottom: 0.5rem;
             line-height: 1.7;
         }
 
-        .architecture-list li strong {
-            color: var(--primary-color);
+        /* Architecture Diagram Section */
+        .architecture-diagram-section {
+            background: var(--white);
+            text-align: center;
         }
 
-        /* Links / CTA */
+        .diagram-container {
+            max-width: 800px;
+            margin: 2rem auto;
+        }
+
+        .diagram-placeholder {
+            width: 100%;
+            height: 600px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            border-radius: 10px;
+            box-shadow: 0 10px 30px rgba(0,0,0,0.15);
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            color: white;
+            font-size: 1.2rem;
+            font-weight: 500;
+        }
+
+        /* CTA Section */
         .cta-section {
-            background: var(--primary-color);
+            background: linear-gradient(135deg, var(--primary-color) 0%, var(--secondary-color) 100%);
             color: var(--white);
             text-align: center;
         }
 
         .cta-section h2 {
             color: var(--white);
-            text-align: center;
         }
 
         .cta-section h2::after {
@@ -368,6 +469,10 @@
                 grid-template-columns: 1fr;
             }
 
+            .specs-grid {
+                grid-template-columns: 1fr;
+            }
+
             h2 {
                 font-size: 1.75rem;
             }
@@ -393,22 +498,26 @@
 
     <!-- Hero Banner -->
     <section class="project-hero">
-        <h1>FitLens</h1>
-        <div class="subtitle">A real-time fitness tracking system using 3D depth cameras, body tracking, and a full-stack web application for exercise analysis and feedback.</div>
+        <h1>FitLens Smart Workout Assistant</h1>
+        <div class="subtitle">A real-time fitness tracking system using Orbbec Femto Mega 3D camera, Azure Kinect SDK, and advanced biomechanical analysis for exercise form feedback.</div>
         <div class="tech-stack">
             <span class="tech-tag">C++</span>
-            <span class="tech-tag">3D Graphics</span>
+            <span class="tech-tag">Azure Kinect SDK</span>
+            <span class="tech-tag">Orbbec SDK</span>
             <span class="tech-tag">TypeScript</span>
             <span class="tech-tag">React</span>
             <span class="tech-tag">Electron</span>
-            <span class="tech-tag">Cloud Integration</span>
+            <span class="tech-tag">Firebase</span>
+            <span class="tech-tag">3D Body Tracking</span>
         </div>
     </section>
 
     <!-- Project Image -->
     <section class="project-image-section">
         <div class="container">
-            <img src="images/projects/FitlensImage.png" alt="FitLens Application Screenshot">
+            <!-- Replace with actual screenshot -->
+                <img src="images/projects/RecordingScreen.png" style="width: 100%; height: auto; border-radius: 10px; box-shadow: 0 10px 30px rgba(0,0,0,0.15);">
+            </div>
         </div>
     </section>
 
@@ -418,15 +527,19 @@
             <div class="overview-grid">
                 <div class="overview-text">
                     <h2>Project Overview</h2>
-                    <p>FitLens is a capstone engineering project built to help users perform exercises with correct form using real-time feedback from 3D depth cameras. The system captures body joint positions with depth-sensing hardware (Orbbec and Azure Kinect), processes that data through a high-performance C++ backend, and presents intuitive visual feedback through a React-based Electron desktop application.</p>
-                    <p>The goal was to create a low-latency, end-to-end system that could track a user's body in real time, compare their movements against proper exercise form, and display easy-to-understand graphics, charts, and animations to guide them through their workout.</p>
-                    <p>This project was developed as part of the Computer Engineering capstone at Memorial University of Newfoundland (2024-2025) in collaboration with a team of engineering students.</p>
+                    <p>FitLens is a capstone engineering project that provides real-time exercise form analysis using advanced 3D depth-sensing technology. The system captures body joint positions with the Orbbec Femto Mega camera, processes skeletal data through a high-performance C++ backend utilizing Azure Kinect SDK, and delivers instant biomechanical feedback through an intuitive React-based Electron desktop application.</p>
+                    <p>The system analyzes multiple anatomical angles during exercises, including knee flexion, hip flexion, trunk angle, and pelvic tilt, providing users with feedback comparable to that of a trained fitness professional. FitLens tracks exercise phases (standing, descent, bottom, ascent), calculates range of motion, monitors velocity, and stores workout data both locally and in the cloud via Firebase.</p>
+                    <p>This comprehensive solution was developed as part of the Computer Engineering capstone (ECE 8010) at Memorial University of Newfoundland during the 2024-2025 academic year, demonstrating the successful integration of hardware sensors, real-time processing, and modern web technologies.</p>
                 </div>
                 <div class="project-details">
                     <h3>Project Details</h3>
                     <div class="detail-item">
                         <div class="detail-label">Type</div>
                         <div class="detail-value">Capstone Engineering Project</div>
+                    </div>
+                    <div class="detail-item">
+                        <div class="detail-label">Course</div>
+                        <div class="detail-value">ECE 8010</div>
                     </div>
                     <div class="detail-item">
                         <div class="detail-label">Timeline</div>
@@ -444,6 +557,51 @@
                         <div class="detail-label">Role</div>
                         <div class="detail-value">Full-Stack Developer</div>
                     </div>
+                    <div class="detail-item">
+                        <div class="detail-label">Hardware</div>
+                        <div class="detail-value">Orbbec Femto Mega 3D Camera</div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Technical Specifications -->
+    <section class="tech-specs-section">
+        <div class="container">
+            <h2>Technical Specifications</h2>
+            <div class="specs-grid">
+                <div class="spec-card">
+                    <h4>3D Camera System</h4>
+                    <p>Orbbec Femto Mega with depth sensing and RGB capture for accurate 3D body position tracking</p>
+                </div>
+                <div class="spec-card">
+                    <h4>Body Tracking</h4>
+                    <p>Azure Kinect SDK for skeletal joint detection and real-time body tracking with high precision</p>
+                </div>
+                <div class="spec-card">
+                    <h4>Analysis Metrics</h4>
+                    <p>4 key anatomical angles: knee flexion, hip flexion, trunk angle, and pelvic tilt</p>
+                </div>
+                <div class="spec-card">
+                    <h4>Processing Backend</h4>
+                    <p>Multi-threaded C++ engine using Orbbec K4A wrapper and Microsoft Kinect SDK</p>
+                </div>
+                <div class="spec-card">
+                    <h4>Communication</h4>
+                    <p>Named pipe communication for high-performance video streaming and HTTP RESTful API</p>
+                </div>
+                <div class="spec-card">
+                    <h4>Data Storage</h4>
+                    <p>Local video/JSON recording with Firebase cloud integration for multi-device access</p>
+                </div>
+                <div class="spec-card">
+                    <h4>Exercise Phases</h4>
+                    <p>Real-time tracking of standing, descent, bottom, and ascent phases with velocity monitoring</p>
+                </div>
+                <div class="spec-card">
+                    <h4>User Authentication</h4>
+                    <p>Firebase Authentication for secure multi-user account management</p>
                 </div>
             </div>
         </div>
@@ -456,43 +614,216 @@
             <div class="features-grid">
                 <div class="feature-card">
                     <h3>Real-Time Body Tracking</h3>
-                    <p>Integrated 3D depth camera SDKs (Orbbec, Azure Kinect) to capture body joint positions in real time, enabling accurate exercise form analysis without wearable sensors.</p>
+                    <p>Integrated Orbbec Femto Mega 3D camera with Azure Kinect SDK to capture skeletal joint data in real time. The system provides accurate depth-sensing and body tracking without requiring any wearable sensors, achieving high precision under ideal conditions.</p>
                 </div>
                 <div class="feature-card">
-                    <h3>High-Performance C++ Backend</h3>
-                    <p>Built a multi-threaded C++ processing pipeline for sensor data ingestion, body tracking computation, and low-latency data streaming to the frontend application.</p>
+                    <h3>Biomechanical Analysis</h3>
+                    <p>Calculates 4 key biomechanical angles (knee, hip, trunk, and pelvic tilt) from body tracking data. The system tracks confidence levels of measurements and provides accurate analysis comparable to trained fitness professionals.</p>
+                </div>
+                <div class="feature-card">
+                    <h3>Exercise Phase Detection</h3>
+                    <p>Automatically detects and tracks exercise phases including standing, descent, bottom, and ascent. The system monitors range of motion, velocity, and provides frame-by-frame analysis state with timestamp precision.</p>
+                </div>
+                <div class="feature-card">
+                    <h3>Multi-Threaded C++ Backend</h3>
+                    <p>High-performance processing pipeline with Camera Handler, Data Processor, HTTP Server, and Named Pipe Communication modules. Thread-safe operations with mutex locks ensure minimal latency for real-time feedback.</p>
                 </div>
                 <div class="feature-card">
                     <h3>React + Electron Desktop App</h3>
-                    <p>Developed a full-stack TypeScript/React application packaged with Electron, providing an intuitive desktop interface with real-time visual feedback, charts, and animations.</p>
+                    <p>Full-stack TypeScript/React application with 6 main sections: Login, Dashboard, Camera (live feed), Local Recordings, Cloud Recordings, and Settings. Provides intuitive interface with real-time visual feedback and exercise metrics.</p>
                 </div>
                 <div class="feature-card">
-                    <h3>Exercise Form Feedback</h3>
-                    <p>Implemented algorithms to compare user body positions against correct exercise form, providing instant visual cues and guidance to help users improve their technique.</p>
+                    <h3>Firebase Cloud Integration</h3>
+                    <p>User authentication and cloud storage via Firebase for exercise history and progress tracking. Enables multi-device access to workout data and supports both online and offline viewing of analysis.</p>
                 </div>
                 <div class="feature-card">
-                    <h3>Cloud Integration</h3>
-                    <p>Connected the application to cloud services for data persistence, allowing users to track their progress over time and review past workout sessions.</p>
+                    <h3>Real-Time Visual Feedback</h3>
+                    <p>Live camera feed with skeleton overlay, angle calculations displayed in real-time, and immediate form correction guidance. Clear, actionable feedback with visual and audio cues for exercise adjustment.</p>
                 </div>
                 <div class="feature-card">
-                    <h3>Intuitive Visual Feedback</h3>
-                    <p>Designed easy-to-understand graphics, charts, and animations that display exercise metrics and form corrections in real time, making the system accessible to all fitness levels.</p>
+                    <h3>Data Recording & Export</h3>
+                    <p>Records video sessions with overlay information and exports structured data in JSON format for detailed analysis. All skeletal data, angles, and timestamps are preserved for review and progress tracking.</p>
                 </div>
             </div>
         </div>
     </section>
 
-    <!-- Technical Architecture -->
+    <!-- System Architecture -->
+    <section class="architecture-diagram-section">
+        <div class="container">
+            <h2>System Architecture</h2>
+            <p style="max-width: 800px; margin: 0 auto 2rem; font-size: 1.1rem;">
+                The FitLens system integrates hardware, backend processing, and frontend interface through a modular architecture designed for high performance and extensibility.
+            </p>
+            <div class="diagram-container">
+                <!-- Replace with actual architecture diagram from report -->
+                <img src="images/projects/ProjectFlow.png" style="width: 100%; height: auto; border-radius: 10px; box-shadow: 0 10px 30px rgba(0,0,0,0.15);">
+                    FitLens System Architecture Diagram
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Backend Components -->
+    <section class="components-section">
+        <div class="container">
+            <h2>Backend Architecture Components</h2>
+            
+            <div class="component-item">
+                <h3>1. Camera Handler</h3>
+                <p>Core module for interfacing with the Orbbec Femto Mega camera through the K4A wrapper, Microsoft Kinect SDK, and body tracking SDK. Provides abstracted interfaces for:</p>
+                <ul>
+                    <li>Device initialization and configuration</li>
+                    <li>Camera calibration for accurate depth sensing</li>
+                    <li>Depth and color stream management</li>
+                    <li>Real-time body tracking with joint position detection</li>
+                    <li>Recording video sessions with overlay information</li>
+                    <li>Streaming data over named pipes for frontend communication</li>
+                </ul>
+                <p>Maintains internal state about recording status and device configuration with thread-safe operations through mutex locks for resource sharing.</p>
+            </div>
+
+            <div class="component-item">
+                <h3>2. Data Processor</h3>
+                <p>Analyzes body tracking data to calculate biomechanically relevant joint angles. This component:</p>
+                <ul>
+                    <li>Processes joint position data from the body tracking SDK</li>
+                    <li>Calculates joint angles (knee flexion, hip flexion, trunk angle, etc.)</li>
+                    <li>Tracks confidence levels of measurements</li>
+                    <li>Exports data in structured JSON format for later analysis</li>
+                    <li>Provides real-time angle calculations for the streaming interface</li>
+                </ul>
+            </div>
+
+            <div class="component-item">
+                <h3>3. HTTP Server & RESTful API</h3>
+                <p>Provides the interface between the backend processing engine and the Electron frontend application, enabling control and data access.</p>
+            </div>
+
+            <div class="component-item">
+                <h3>4. Named Pipe Communication</h3>
+                <p>High-performance video streaming mechanism that efficiently transmits real-time depth and RGB frames with minimal latency from the C++ backend to the React frontend.</p>
+            </div>
+        </div>
+    </section>
+
+    <!-- Frontend Components -->
     <section>
         <div class="container">
-            <h2>Technical Architecture</h2>
-            <ul class="architecture-list">
-                <li><strong>Sensor Layer:</strong> Orbbec and Azure Kinect 3D depth cameras capturing skeletal joint data and depth frames at high frame rates.</li>
-                <li><strong>Processing Layer:</strong> Multi-threaded C++ backend handling SDK integration, body tracking algorithms, and real-time data transformation with minimal latency.</li>
-                <li><strong>Communication Layer:</strong> Efficient data streaming between the C++ processing engine and the Electron-based frontend for seamless real-time updates.</li>
-                <li><strong>Application Layer:</strong> TypeScript/React frontend with Electron packaging, rendering 3D visualizations, exercise metrics, and user feedback through an interactive desktop interface.</li>
-                <li><strong>Cloud Layer:</strong> Cloud-based storage and services for persisting user data, workout history, and exercise analytics.</li>
-            </ul>
+            <h2>Frontend Application Sections</h2>
+            <div class="architecture-list">
+                <li><strong>Login Component:</strong> Firebase Authentication integration allowing users to create accounts and securely login. Provides user authentication forms with credential management.</li>
+                
+                <li><strong>Dashboard Component:</strong> Main UI navigation hub directing users to different sections of the application. Provides overview of available features and recent activity.</li>
+                
+                <li><strong>Camera Section:</strong> Live camera feed display with real-time skeleton overlay and angle calculations. Shows immediate visual feedback during exercise performance with biomechanical data visualization.</li>
+                
+                <li><strong>Local Recordings Section:</strong> Browse and review exercise history stored locally on the device. Allows users to replay past workouts with full analysis data.</li>
+                
+                <li><strong>Cloud Recordings Section:</strong> Access exercise history synchronized from Firebase Firestore. Enables multi-device access to workout data and progress tracking over time.</li>
+                
+                <li><strong>Settings Section:</strong> User preferences configuration including account management, data storage options, and application customization.</li>
+            </div>
+        </div>
+    </section>
+
+    <!-- Squat Analyzer Details -->
+    <section class="tech-specs-section">
+        <div class="container">
+            <h2>Squat Analysis System</h2>
+            <p style="max-width: 800px; margin: 0 auto 2rem; font-size: 1.1rem;">
+                The Squat Analyzer component processes body tracking data to provide comprehensive form analysis. Each frame generates an AnalysisState with the following metrics:
+            </p>
+            <div class="specs-grid">
+                <div class="spec-card">
+                    <h4>Timestamp</h4>
+                    <p>Precise frame timing for synchronized analysis</p>
+                </div>
+                <div class="spec-card">
+                    <h4>Exercise Phase</h4>
+                    <p>Current state: STANDING, DESCENT, BOTTOM, or ASCENT</p>
+                </div>
+                <div class="spec-card">
+                    <h4>Knee Angle</h4>
+                    <p>Knee flexion measurement for depth analysis</p>
+                </div>
+                <div class="spec-card">
+                    <h4>Hip Angle</h4>
+                    <p>Hip flexion for proper squat mechanics</p>
+                </div>
+                <div class="spec-card">
+                    <h4>Trunk Angle</h4>
+                    <p>Upper body positioning relative to vertical</p>
+                </div>
+                <div class="spec-card">
+                    <h4>Range of Motion</h4>
+                    <p>Total movement range throughout exercise</p>
+                </div>
+                <div class="spec-card">
+                    <h4>Velocity</h4>
+                    <p>Movement speed for form quality assessment</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+<!-- Application Screenshots Section -->
+<section class="features-section">
+    <div class="container">
+        <h2>Application Interface</h2>
+        <div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(400px, 1fr)); gap: 2rem; margin-top: 2rem;">
+            
+            <div>
+                <img src="images/projects/LoginPage.png" style="width: 100%; height: auto; border-radius: 10px; box-shadow: 0 10px 30px rgba(0,0,0,0.15);">
+                <p style="text-align: center; color: var(--text-color); font-weight: 500;">Sign In Page with Firebase Authentication</p>
+            </div>
+
+            <div>
+                <img src="images/projects/LiveTracking.png" style="width: 100%; height: auto; border-radius: 10px; box-shadow: 0 10px 30px rgba(0,0,0,0.15);">
+                <p style="text-align: center; color: var(--text-color); font-weight: 500;">Live Camera Feed with Real-Time Feedback</p>
+            </div>
+
+            <div>
+                <img src="images/projects/SkeletonOverlay.png" style="width: 100%; height: auto; border-radius: 10px; box-shadow: 0 10px 30px rgba(0,0,0,0.15);">
+                <p style="text-align: center; color: var(--text-color); font-weight: 500;">Body Tracking Visualization with Joint Detection</p>
+            </div>
+
+            <div>
+                <img src="images/projects/RecordingScreen.png" style="width: 100%; height: auto; border-radius: 10px; box-shadow: 0 10px 30px rgba(0,0,0,0.15);">
+                <p style="text-align: center; color: var(--text-color); font-weight: 500;">Exercise History and Progress Tracking</p>
+            </div>
+
+        </div>
+    </div>
+</section>
+
+    <!-- Project Achievements & Challenges -->
+    <section>
+        <div class="container">
+            <h2>Project Achievements & Challenges</h2>
+            <div class="overview-grid">
+                <div>
+                    <h3 style="color: var(--secondary-color); margin-bottom: 1rem;">Key Achievements</h3>
+                    <ul style="margin-left: 1.5rem; line-height: 1.8;">
+                        <li><strong>Accurate body position detection:</strong> Achieved with acceptable precision for the intended use case using Orbbec Femto Mega</li>
+                        <li><strong>Multiple anatomical angles:</strong> Exceeded the goal by incorporating 4 key angles (knee, hip, trunk, and pelvic tilt)</li>
+                        <li><strong>Accurate analysis and feedback:</strong> Achieved high degree of accuracy providing trustworthy, reliable feedback</li>
+                        <li><strong>User-friendly feedback:</strong> Confirmed through user testing - simple but effective feedback system</li>
+                        <li><strong>Real-time performance:</strong> Minimal latency processing with multi-threaded architecture</li>
+                        <li><strong>Cloud integration:</strong> Successful Firebase implementation for multi-device access</li>
+                    </ul>
+                </div>
+                <div>
+                    <h3 style="color: var(--accent-color); margin-bottom: 1rem;">Technical Challenges</h3>
+                    <ul style="margin-left: 1.5rem; line-height: 1.8;">
+                        <li><strong>Camera firmware complexity:</strong> Required Ubuntu 24 for firmware updates but Windows for Azure SDK compatibility, necessitating dual-boot approach</li>
+                        <li><strong>SDK integration:</strong> Complexity of integrating with Azure Kinect SDK created significant development challenges</li>
+                        <li><strong>Single exercise focus:</strong> Due to time constraints, detailed analysis implemented for squats only</li>
+                        <li><strong>Setup complexity:</strong> Current implementation requires technical knowledge for initial setup</li>
+                        <li><strong>Operating system compatibility:</strong> Dual-boot requirement complicated development workflow</li>
+                    </ul>
+                </div>
+            </div>
         </div>
     </section>
 
@@ -500,9 +831,10 @@
     <section class="cta-section">
         <div class="container">
             <h2>Learn More</h2>
-            <p style="font-size: 1.1rem; max-width: 600px; margin: 0 auto;">View the final capstone presentation for a detailed walkthrough of the FitLens system, its architecture, and results.</p>
+            <p style="font-size: 1.1rem; max-width: 600px; margin: 0 auto;">View the final capstone presentation and report for a detailed walkthrough of the FitLens system, its architecture, implementation, and results.</p>
             <div class="cta-buttons">
                 <a href="/PDFs/REVISIONS FitLens - Final Presentation.pdf" class="btn btn-primary">View Presentation</a>
+                <a href="/PDFs/FitLens_Final_Report__ECE_8010_docx.pdf" class="btn btn-primary">Read Full Report</a>
                 <a href="index.html#projects" class="btn btn-secondary">Back to Projects</a>
             </div>
         </div>
