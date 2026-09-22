@@ -1,848 +1,223 @@
-<!DOCTYPE html>
+<!doctype html>
 <html lang="en">
 <head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>FitLens - Fitness Tracking System | Ben Chislett</title>
-    <style>
-        * {
-            margin: 0;
-            padding: 0;
-            box-sizing: border-box;
-        }
-
-        :root {
-            --primary-color: #2c3e50;
-            --secondary-color: #3498db;
-            --accent-color: #e74c3c;
-            --text-color: #333;
-            --light-bg: #ecf0f1;
-            --white: #ffffff;
-            --dark: #1a1a1a;
-            --transition: all 0.3s ease;
-        }
-
-        html {
-            scroll-behavior: smooth;
-        }
-
-        body {
-            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
-            line-height: 1.6;
-            color: var(--text-color);
-            background: var(--white);
-        }
-
-        /* Navigation */
-        nav {
-            position: fixed;
-            top: 0;
-            width: 100%;
-            background: var(--primary-color);
-            padding: 1rem 0;
-            z-index: 1000;
-            box-shadow: 0 2px 10px rgba(0,0,0,0.1);
-        }
-
-        nav .container {
-            max-width: 1200px;
-            margin: 0 auto;
-            padding: 0 2rem;
-            display: flex;
-            justify-content: space-between;
-            align-items: center;
-        }
-
-        nav .logo {
-            color: var(--white);
-            font-size: 1.5rem;
-            font-weight: bold;
-            text-decoration: none;
-        }
-
-        nav ul {
-            display: flex;
-            list-style: none;
-            gap: 2rem;
-        }
-
-        nav a {
-            color: var(--white);
-            text-decoration: none;
-            font-weight: 500;
-            transition: var(--transition);
-        }
-
-        nav a:hover {
-            color: var(--secondary-color);
-        }
-
-        /* Hero Banner */
-        .project-hero {
-            background: linear-gradient(135deg, var(--primary-color) 0%, var(--secondary-color) 100%);
-            color: var(--white);
-            padding: 150px 2rem 80px;
-            text-align: center;
-        }
-
-        .project-hero h1 {
-            font-size: 3rem;
-            margin-bottom: 1rem;
-            animation: fadeInUp 0.8s ease;
-        }
-
-        .project-hero .subtitle {
-            font-size: 1.3rem;
-            opacity: 0.9;
-            max-width: 700px;
-            margin: 0 auto 2rem;
-            animation: fadeInUp 1s ease;
-        }
-
-        .project-hero .tech-stack {
-            display: flex;
-            flex-wrap: wrap;
-            gap: 0.5rem;
-            justify-content: center;
-            animation: fadeInUp 1.2s ease;
-        }
-
-        .tech-tag {
-            background: rgba(255,255,255,0.2);
-            color: var(--white);
-            padding: 6px 16px;
-            border-radius: 20px;
-            font-size: 0.9rem;
-            font-weight: 500;
-        }
-
-        /* Sections */
-        section {
-            padding: 80px 2rem;
-        }
-
-        .container {
-            max-width: 1200px;
-            margin: 0 auto;
-        }
-
-        h2 {
-            font-size: 2rem;
-            margin-bottom: 2rem;
-            color: var(--primary-color);
-            position: relative;
-        }
-
-        h2::after {
-            content: '';
-            display: block;
-            width: 60px;
-            height: 4px;
-            background: var(--secondary-color);
-            margin-top: 10px;
-        }
-
-        /* Project Image */
-        .project-image-section {
-            background: var(--light-bg);
-        }
-
-        .project-image-section img {
-            width: 100%;
-            max-width: 900px;
-            display: block;
-            margin: 0 auto;
-            border-radius: 10px;
-            box-shadow: 0 10px 30px rgba(0,0,0,0.15);
-        }
-
-        /* Image placeholder styling */
-        .image-placeholder {
-            width: 100%;
-            max-width: 900px;
-            height: 500px;
-            display: flex;
-            align-items: center;
-            justify-content: center;
-            margin: 0 auto;
-            border-radius: 10px;
-            box-shadow: 0 10px 30px rgba(0,0,0,0.15);
-            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
-            color: white;
-            font-size: 1.2rem;
-            font-weight: 500;
-        }
-
-        /* Overview */
-        .overview-grid {
-            display: grid;
-            grid-template-columns: 2fr 1fr;
-            gap: 3rem;
-            align-items: start;
-        }
-
-        .overview-text p {
-            font-size: 1.1rem;
-            margin-bottom: 1rem;
-            line-height: 1.8;
-        }
-
-        .project-details {
-            background: var(--light-bg);
-            padding: 2rem;
-            border-radius: 10px;
-        }
-
-        .project-details h3 {
-            color: var(--primary-color);
-            margin-bottom: 1rem;
-            font-size: 1.2rem;
-        }
-
-        .detail-item {
-            margin-bottom: 1rem;
-            padding-bottom: 1rem;
-            border-bottom: 1px solid #ddd;
-        }
-
-        .detail-item:last-child {
-            margin-bottom: 0;
-            padding-bottom: 0;
-            border-bottom: none;
-        }
-
-        .detail-label {
-            font-weight: 600;
-            color: var(--primary-color);
-            font-size: 0.9rem;
-            text-transform: uppercase;
-            letter-spacing: 0.5px;
-        }
-
-        .detail-value {
-            margin-top: 0.25rem;
-            color: var(--text-color);
-        }
-
-        /* Features */
-        .features-section {
-            background: var(--light-bg);
-        }
-
-        .features-grid {
-            display: grid;
-            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
-            gap: 2rem;
-            margin-top: 2rem;
-        }
-
-        .feature-card {
-            background: var(--white);
-            padding: 2rem;
-            border-radius: 10px;
-            box-shadow: 0 5px 15px rgba(0,0,0,0.1);
-            transition: var(--transition);
-        }
-
-        .feature-card:hover {
-            transform: translateY(-5px);
-            box-shadow: 0 10px 25px rgba(0,0,0,0.15);
-        }
-
-        .feature-card h3 {
-            color: var(--primary-color);
-            margin-bottom: 1rem;
-            font-size: 1.3rem;
-        }
-
-        .feature-card p {
-            color: var(--text-color);
-            line-height: 1.7;
-        }
-
-        /* Technical Specs Section */
-        .tech-specs-section {
-            background: var(--white);
-        }
-
-        .specs-grid {
-            display: grid;
-            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
-            gap: 1.5rem;
-            margin-top: 2rem;
-        }
-
-        .spec-card {
-            background: var(--light-bg);
-            padding: 1.5rem;
-            border-radius: 8px;
-            border-left: 4px solid var(--secondary-color);
-        }
-
-        .spec-card h4 {
-            color: var(--primary-color);
-            margin-bottom: 0.5rem;
-            font-size: 1.1rem;
-        }
-
-        .spec-card p {
-            color: var(--text-color);
-            font-size: 0.95rem;
-        }
-
-        /* Architecture */
-        .architecture-list {
-            list-style: none;
-            margin-top: 2rem;
-        }
-
-        .architecture-list li {
-            background: var(--light-bg);
-            padding: 1.5rem;
-            margin-bottom: 1rem;
-            border-radius: 8px;
-            border-left: 4px solid var(--secondary-color);
-            line-height: 1.8;
-        }
-
-        .architecture-list strong {
-            color: var(--primary-color);
-            font-size: 1.1rem;
-        }
-
-        /* System Components Section */
-        .components-section {
-            background: var(--light-bg);
-        }
-
-        .component-item {
-            background: var(--white);
-            padding: 2rem;
-            margin-bottom: 2rem;
-            border-radius: 10px;
-            box-shadow: 0 5px 15px rgba(0,0,0,0.1);
-        }
-
-        .component-item h3 {
-            color: var(--primary-color);
-            margin-bottom: 1rem;
-            font-size: 1.4rem;
-        }
-
-        .component-item ul {
-            margin-left: 1.5rem;
-            margin-top: 1rem;
-        }
-
-        .component-item li {
-            margin-bottom: 0.5rem;
-            line-height: 1.7;
-        }
-
-        /* Architecture Diagram Section */
-        .architecture-diagram-section {
-            background: var(--white);
-            text-align: center;
-        }
-
-        .diagram-container {
-            max-width: 800px;
-            margin: 2rem auto;
-        }
-
-        .diagram-placeholder {
-            width: 100%;
-            height: 600px;
-            display: flex;
-            align-items: center;
-            justify-content: center;
-            border-radius: 10px;
-            box-shadow: 0 10px 30px rgba(0,0,0,0.15);
-            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
-            color: white;
-            font-size: 1.2rem;
-            font-weight: 500;
-        }
-
-        /* CTA Section */
-        .cta-section {
-            background: linear-gradient(135deg, var(--primary-color) 0%, var(--secondary-color) 100%);
-            color: var(--white);
-            text-align: center;
-        }
-
-        .cta-section h2 {
-            color: var(--white);
-        }
-
-        .cta-section h2::after {
-            background: var(--white);
-            margin: 10px auto 0;
-        }
-
-        .cta-buttons {
-            display: flex;
-            gap: 1rem;
-            justify-content: center;
-            flex-wrap: wrap;
-            margin-top: 2rem;
-        }
-
-        .btn {
-            padding: 12px 30px;
-            border-radius: 5px;
-            text-decoration: none;
-            font-weight: 600;
-            transition: var(--transition);
-            display: inline-block;
-        }
-
-        .btn-primary {
-            background: var(--white);
-            color: var(--primary-color);
-        }
-
-        .btn-primary:hover {
-            transform: translateY(-2px);
-            box-shadow: 0 5px 15px rgba(0,0,0,0.3);
-        }
-
-        .btn-secondary {
-            background: transparent;
-            color: var(--white);
-            border: 2px solid var(--white);
-        }
-
-        .btn-secondary:hover {
-            background: var(--white);
-            color: var(--primary-color);
-        }
-
-        /* Footer */
-        footer {
-            background: var(--dark);
-            color: var(--white);
-            text-align: center;
-            padding: 2rem;
-        }
-
-        footer a {
-            color: var(--secondary-color);
-            text-decoration: none;
-        }
-
-        footer a:hover {
-            text-decoration: underline;
-        }
-
-        /* Animations */
-        @keyframes fadeInUp {
-            from {
-                opacity: 0;
-                transform: translateY(30px);
-            }
-            to {
-                opacity: 1;
-                transform: translateY(0);
-            }
-        }
-
-        /* Responsive Design */
-        @media (max-width: 768px) {
-            nav ul {
-                display: none;
-            }
-
-            .project-hero h1 {
-                font-size: 2rem;
-            }
-
-            .project-hero .subtitle {
-                font-size: 1.1rem;
-            }
-
-            .overview-grid {
-                grid-template-columns: 1fr;
-            }
-
-            .features-grid {
-                grid-template-columns: 1fr;
-            }
-
-            .specs-grid {
-                grid-template-columns: 1fr;
-            }
-
-            h2 {
-                font-size: 1.75rem;
-            }
-        }
-    </style>
+  <meta charset="utf-8">
+  <meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self' 'sha256-opRjTqQ1E5eUpc4SE9v3YoU5wuVpgtqT7zsobCj245Q='; style-src 'self'; img-src 'self' data:; font-src 'self'; connect-src 'self'; base-uri 'none'; form-action 'none'">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>FitLens: real-time exercise form tracking | Ben Chislett</title>
+  <meta name="description" content="Case study: a desktop app that tracks a body with a 3D depth camera and gives live joint-angle feedback during exercise. Electron, React, TypeScript, C++, and Firebase.">
+  <link rel="canonical" href="https://bchislett.github.io/fitlens.html">
+  <meta name="theme-color" content="#fcf9f3" media="(prefers-color-scheme: light)">
+  <meta name="theme-color" content="#0e1116" media="(prefers-color-scheme: dark)">
+  <link rel="icon" href="favicon.svg" type="image/svg+xml">
+  <meta property="og:type" content="website">
+  <meta property="og:site_name" content="Ben Chislett">
+  <meta property="og:title" content="FitLens: real-time exercise form tracking | Ben Chislett">
+  <meta property="og:description" content="Case study: a desktop app that tracks a body with a 3D depth camera and gives live joint-angle feedback during exercise. Electron, React, TypeScript, C++, and Firebase.">
+  <meta property="og:url" content="https://bchislett.github.io/fitlens.html">
+  <meta property="og:image" content="https://bchislett.github.io/images/og/fitlens.png">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
+  <meta name="twitter:card" content="summary_large_image">
+  <script>try{var t=localStorage.getItem("theme");if(t==="light"||t==="dark")document.documentElement.dataset.theme=t}catch(e){}</script>
+  <link rel="preload" href="fonts/newsreader-latin-wght-normal.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="preload" href="fonts/geist-latin-wght-normal.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="stylesheet" href="css/site.css">
+  <script type="module" src="js/theme.js"></script>
+  <script type="module" src="js/nav.js"></script>
+  <script type="module" src="js/motion.js"></script>
 </head>
 <body>
-    <!-- Navigation -->
-    <nav>
-        <div class="container">
-            <a href="index.html" class="logo">BC</a>
-            <ul>
-                <li><a href="index.html#home">Home</a></li>
-                <li><a href="index.html#about">About</a></li>
-                <li><a href="index.html#projects">Projects</a></li>
-                <li><a href="index.html#skills">Skills</a></li>
-                <li><a href="index.html#experience">Experience</a></li>
-                <li><a href="index.html#contact">Contact</a></li>
-                <li><a href="resume.html">Resume</a></li>
-            </ul>
-        </div>
+<a class="skip-link" href="#main">Skip to content</a>
+<header class="site-header">
+  <div class="wrap site-header__bar">
+    <a class="brand" href="index.html" aria-label="Ben Chislett, home">Ben <span>Chislett</span></a>
+    <nav id="site-nav" class="site-nav" popover aria-label="Primary" data-spy>
+      <ul>
+        <li><a href="index.html#work">Work</a></li>
+        <li><a href="index.html#experience">Experience</a></li>
+        <li><a href="index.html#about">About</a></li>
+        <li><a href="index.html#skills">Skills</a></li>
+        <li><a href="index.html#contact">Contact</a></li>
+        <li><a href="resume.html">Résumé</a></li>
+      </ul>
     </nav>
-
-    <!-- Hero Banner -->
-    <section class="project-hero">
-        <h1>FitLens Smart Workout Assistant</h1>
-        <div class="subtitle">A real-time fitness tracking system using Orbbec Femto Mega 3D camera, Azure Kinect SDK, and advanced biomechanical analysis for exercise form feedback.</div>
-        <div class="tech-stack">
-            <span class="tech-tag">C++</span>
-            <span class="tech-tag">Azure Kinect SDK</span>
-            <span class="tech-tag">Orbbec SDK</span>
-            <span class="tech-tag">TypeScript</span>
-            <span class="tech-tag">React</span>
-            <span class="tech-tag">Electron</span>
-            <span class="tech-tag">Firebase</span>
-            <span class="tech-tag">3D Body Tracking</span>
-        </div>
-    </section>
-
-    <!-- Project Image -->
-    <section class="project-image-section">
-        <div class="container">
-            <!-- Replace with actual screenshot -->
-                <img src="images/projects/RecordingScreen.png" style="width: 100%; height: auto; border-radius: 10px; box-shadow: 0 10px 30px rgba(0,0,0,0.15);">
-            </div>
-        </div>
-    </section>
-
-    <!-- Overview -->
-    <section>
-        <div class="container">
-            <div class="overview-grid">
-                <div class="overview-text">
-                    <h2>Project Overview</h2>
-                    <p>FitLens is a capstone engineering project that provides real-time exercise form analysis using advanced 3D depth-sensing technology. The system captures body joint positions with the Orbbec Femto Mega camera, processes skeletal data through a high-performance C++ backend utilizing Azure Kinect SDK, and delivers instant biomechanical feedback through an intuitive React-based Electron desktop application.</p>
-                    <p>The system analyzes multiple anatomical angles during exercises, including knee flexion, hip flexion, trunk angle, and pelvic tilt, providing users with feedback comparable to that of a trained fitness professional. FitLens tracks exercise phases (standing, descent, bottom, ascent), calculates range of motion, monitors velocity, and stores workout data both locally and in the cloud via Firebase.</p>
-                    <p>This comprehensive solution was developed as part of the Computer Engineering capstone (ECE 8010) at Memorial University of Newfoundland during the 2024-2025 academic year, demonstrating the successful integration of hardware sensors, real-time processing, and modern web technologies.</p>
-                </div>
-                <div class="project-details">
-                    <h3>Project Details</h3>
-                    <div class="detail-item">
-                        <div class="detail-label">Type</div>
-                        <div class="detail-value">Capstone Engineering Project</div>
-                    </div>
-                    <div class="detail-item">
-                        <div class="detail-label">Course</div>
-                        <div class="detail-value">ECE 8010</div>
-                    </div>
-                    <div class="detail-item">
-                        <div class="detail-label">Timeline</div>
-                        <div class="detail-value">2024 - 2025</div>
-                    </div>
-                    <div class="detail-item">
-                        <div class="detail-label">Institution</div>
-                        <div class="detail-value">Memorial University of Newfoundland</div>
-                    </div>
-                    <div class="detail-item">
-                        <div class="detail-label">Team</div>
-                        <div class="detail-value">Collaborative engineering team</div>
-                    </div>
-                    <div class="detail-item">
-                        <div class="detail-label">Role</div>
-                        <div class="detail-value">Full-Stack Developer</div>
-                    </div>
-                    <div class="detail-item">
-                        <div class="detail-label">Hardware</div>
-                        <div class="detail-value">Orbbec Femto Mega 3D Camera</div>
-                    </div>
-                </div>
-            </div>
-        </div>
-    </section>
-
-    <!-- Technical Specifications -->
-    <section class="tech-specs-section">
-        <div class="container">
-            <h2>Technical Specifications</h2>
-            <div class="specs-grid">
-                <div class="spec-card">
-                    <h4>3D Camera System</h4>
-                    <p>Orbbec Femto Mega with depth sensing and RGB capture for accurate 3D body position tracking</p>
-                </div>
-                <div class="spec-card">
-                    <h4>Body Tracking</h4>
-                    <p>Azure Kinect SDK for skeletal joint detection and real-time body tracking with high precision</p>
-                </div>
-                <div class="spec-card">
-                    <h4>Analysis Metrics</h4>
-                    <p>4 key anatomical angles: knee flexion, hip flexion, trunk angle, and pelvic tilt</p>
-                </div>
-                <div class="spec-card">
-                    <h4>Processing Backend</h4>
-                    <p>Multi-threaded C++ engine using Orbbec K4A wrapper and Microsoft Kinect SDK</p>
-                </div>
-                <div class="spec-card">
-                    <h4>Communication</h4>
-                    <p>Named pipe communication for high-performance video streaming and HTTP RESTful API</p>
-                </div>
-                <div class="spec-card">
-                    <h4>Data Storage</h4>
-                    <p>Local video/JSON recording with Firebase cloud integration for multi-device access</p>
-                </div>
-                <div class="spec-card">
-                    <h4>Exercise Phases</h4>
-                    <p>Real-time tracking of standing, descent, bottom, and ascent phases with velocity monitoring</p>
-                </div>
-                <div class="spec-card">
-                    <h4>User Authentication</h4>
-                    <p>Firebase Authentication for secure multi-user account management</p>
-                </div>
-            </div>
-        </div>
-    </section>
-
-    <!-- Key Features -->
-    <section class="features-section">
-        <div class="container">
-            <h2>Key Features</h2>
-            <div class="features-grid">
-                <div class="feature-card">
-                    <h3>Real-Time Body Tracking</h3>
-                    <p>Integrated Orbbec Femto Mega 3D camera with Azure Kinect SDK to capture skeletal joint data in real time. The system provides accurate depth-sensing and body tracking without requiring any wearable sensors, achieving high precision under ideal conditions.</p>
-                </div>
-                <div class="feature-card">
-                    <h3>Biomechanical Analysis</h3>
-                    <p>Calculates 4 key biomechanical angles (knee, hip, trunk, and pelvic tilt) from body tracking data. The system tracks confidence levels of measurements and provides accurate analysis comparable to trained fitness professionals.</p>
-                </div>
-                <div class="feature-card">
-                    <h3>Exercise Phase Detection</h3>
-                    <p>Automatically detects and tracks exercise phases including standing, descent, bottom, and ascent. The system monitors range of motion, velocity, and provides frame-by-frame analysis state with timestamp precision.</p>
-                </div>
-                <div class="feature-card">
-                    <h3>Multi-Threaded C++ Backend</h3>
-                    <p>High-performance processing pipeline with Camera Handler, Data Processor, HTTP Server, and Named Pipe Communication modules. Thread-safe operations with mutex locks ensure minimal latency for real-time feedback.</p>
-                </div>
-                <div class="feature-card">
-                    <h3>React + Electron Desktop App</h3>
-                    <p>Full-stack TypeScript/React application with 6 main sections: Login, Dashboard, Camera (live feed), Local Recordings, Cloud Recordings, and Settings. Provides intuitive interface with real-time visual feedback and exercise metrics.</p>
-                </div>
-                <div class="feature-card">
-                    <h3>Firebase Cloud Integration</h3>
-                    <p>User authentication and cloud storage via Firebase for exercise history and progress tracking. Enables multi-device access to workout data and supports both online and offline viewing of analysis.</p>
-                </div>
-                <div class="feature-card">
-                    <h3>Real-Time Visual Feedback</h3>
-                    <p>Live camera feed with skeleton overlay, angle calculations displayed in real-time, and immediate form correction guidance. Clear, actionable feedback with visual and audio cues for exercise adjustment.</p>
-                </div>
-                <div class="feature-card">
-                    <h3>Data Recording & Export</h3>
-                    <p>Records video sessions with overlay information and exports structured data in JSON format for detailed analysis. All skeletal data, angles, and timestamps are preserved for review and progress tracking.</p>
-                </div>
-            </div>
-        </div>
-    </section>
-
-    <!-- System Architecture -->
-    <section class="architecture-diagram-section">
-        <div class="container">
-            <h2>System Architecture</h2>
-            <p style="max-width: 800px; margin: 0 auto 2rem; font-size: 1.1rem;">
-                The FitLens system integrates hardware, backend processing, and frontend interface through a modular architecture designed for high performance and extensibility.
-            </p>
-            <div class="diagram-container">
-                <!-- Replace with actual architecture diagram from report -->
-                <img src="images/projects/ProjectFlow.png" style="width: 100%; height: auto; border-radius: 10px; box-shadow: 0 10px 30px rgba(0,0,0,0.15);">
-                    FitLens System Architecture Diagram
-                </div>
-            </div>
-        </div>
-    </section>
-
-    <!-- Backend Components -->
-    <section class="components-section">
-        <div class="container">
-            <h2>Backend Architecture Components</h2>
-            
-            <div class="component-item">
-                <h3>1. Camera Handler</h3>
-                <p>Core module for interfacing with the Orbbec Femto Mega camera through the K4A wrapper, Microsoft Kinect SDK, and body tracking SDK. Provides abstracted interfaces for:</p>
-                <ul>
-                    <li>Device initialization and configuration</li>
-                    <li>Camera calibration for accurate depth sensing</li>
-                    <li>Depth and color stream management</li>
-                    <li>Real-time body tracking with joint position detection</li>
-                    <li>Recording video sessions with overlay information</li>
-                    <li>Streaming data over named pipes for frontend communication</li>
-                </ul>
-                <p>Maintains internal state about recording status and device configuration with thread-safe operations through mutex locks for resource sharing.</p>
-            </div>
-
-            <div class="component-item">
-                <h3>2. Data Processor</h3>
-                <p>Analyzes body tracking data to calculate biomechanically relevant joint angles. This component:</p>
-                <ul>
-                    <li>Processes joint position data from the body tracking SDK</li>
-                    <li>Calculates joint angles (knee flexion, hip flexion, trunk angle, etc.)</li>
-                    <li>Tracks confidence levels of measurements</li>
-                    <li>Exports data in structured JSON format for later analysis</li>
-                    <li>Provides real-time angle calculations for the streaming interface</li>
-                </ul>
-            </div>
-
-            <div class="component-item">
-                <h3>3. HTTP Server & RESTful API</h3>
-                <p>Provides the interface between the backend processing engine and the Electron frontend application, enabling control and data access.</p>
-            </div>
-
-            <div class="component-item">
-                <h3>4. Named Pipe Communication</h3>
-                <p>High-performance video streaming mechanism that efficiently transmits real-time depth and RGB frames with minimal latency from the C++ backend to the React frontend.</p>
-            </div>
-        </div>
-    </section>
-
-    <!-- Frontend Components -->
-    <section>
-        <div class="container">
-            <h2>Frontend Application Sections</h2>
-            <div class="architecture-list">
-                <li><strong>Login Component:</strong> Firebase Authentication integration allowing users to create accounts and securely login. Provides user authentication forms with credential management.</li>
-                
-                <li><strong>Dashboard Component:</strong> Main UI navigation hub directing users to different sections of the application. Provides overview of available features and recent activity.</li>
-                
-                <li><strong>Camera Section:</strong> Live camera feed display with real-time skeleton overlay and angle calculations. Shows immediate visual feedback during exercise performance with biomechanical data visualization.</li>
-                
-                <li><strong>Local Recordings Section:</strong> Browse and review exercise history stored locally on the device. Allows users to replay past workouts with full analysis data.</li>
-                
-                <li><strong>Cloud Recordings Section:</strong> Access exercise history synchronized from Firebase Firestore. Enables multi-device access to workout data and progress tracking over time.</li>
-                
-                <li><strong>Settings Section:</strong> User preferences configuration including account management, data storage options, and application customization.</li>
-            </div>
-        </div>
-    </section>
-
-    <!-- Squat Analyzer Details -->
-    <section class="tech-specs-section">
-        <div class="container">
-            <h2>Squat Analysis System</h2>
-            <p style="max-width: 800px; margin: 0 auto 2rem; font-size: 1.1rem;">
-                The Squat Analyzer component processes body tracking data to provide comprehensive form analysis. Each frame generates an AnalysisState with the following metrics:
-            </p>
-            <div class="specs-grid">
-                <div class="spec-card">
-                    <h4>Timestamp</h4>
-                    <p>Precise frame timing for synchronized analysis</p>
-                </div>
-                <div class="spec-card">
-                    <h4>Exercise Phase</h4>
-                    <p>Current state: STANDING, DESCENT, BOTTOM, or ASCENT</p>
-                </div>
-                <div class="spec-card">
-                    <h4>Knee Angle</h4>
-                    <p>Knee flexion measurement for depth analysis</p>
-                </div>
-                <div class="spec-card">
-                    <h4>Hip Angle</h4>
-                    <p>Hip flexion for proper squat mechanics</p>
-                </div>
-                <div class="spec-card">
-                    <h4>Trunk Angle</h4>
-                    <p>Upper body positioning relative to vertical</p>
-                </div>
-                <div class="spec-card">
-                    <h4>Range of Motion</h4>
-                    <p>Total movement range throughout exercise</p>
-                </div>
-                <div class="spec-card">
-                    <h4>Velocity</h4>
-                    <p>Movement speed for form quality assessment</p>
-                </div>
-            </div>
-        </div>
-    </section>
-
-<!-- Application Screenshots Section -->
-<section class="features-section">
-    <div class="container">
-        <h2>Application Interface</h2>
-        <div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(400px, 1fr)); gap: 2rem; margin-top: 2rem;">
-            
-            <div>
-                <img src="images/projects/LoginPage.png" style="width: 100%; height: auto; border-radius: 10px; box-shadow: 0 10px 30px rgba(0,0,0,0.15);">
-                <p style="text-align: center; color: var(--text-color); font-weight: 500;">Sign In Page with Firebase Authentication</p>
-            </div>
-
-            <div>
-                <img src="images/projects/LiveTracking.png" style="width: 100%; height: auto; border-radius: 10px; box-shadow: 0 10px 30px rgba(0,0,0,0.15);">
-                <p style="text-align: center; color: var(--text-color); font-weight: 500;">Live Camera Feed with Real-Time Feedback</p>
-            </div>
-
-            <div>
-                <img src="images/projects/SkeletonOverlay.png" style="width: 100%; height: auto; border-radius: 10px; box-shadow: 0 10px 30px rgba(0,0,0,0.15);">
-                <p style="text-align: center; color: var(--text-color); font-weight: 500;">Body Tracking Visualization with Joint Detection</p>
-            </div>
-
-            <div>
-                <img src="images/projects/RecordingScreen.png" style="width: 100%; height: auto; border-radius: 10px; box-shadow: 0 10px 30px rgba(0,0,0,0.15);">
-                <p style="text-align: center; color: var(--text-color); font-weight: 500;">Exercise History and Progress Tracking</p>
-            </div>
-
-        </div>
+    <button class="theme-toggle" type="button" hidden data-state="system" aria-label="Color theme: auto. Activate to switch."><span aria-hidden="true">◐</span> <span class="theme-toggle__label">Auto</span></button>
+    <button class="menu-btn" type="button" popovertarget="site-nav">Menu</button>
+  </div>
+</header>
+<main id="main" tabindex="-1">
+<header class="cs-hero cs-hero--fitlens">
+  <div class="wrap">
+    <p class="eyebrow"><a href="index.html#work">Selected work</a> / Case study</p>
+    <h1>FitLens</h1>
+    <p class="lede">Real-time exercise form tracking with a 3D depth camera: a live skeletal overlay and joint-angle feedback, with no wearable sensors.</p>
+    <dl class="meta">
+      <div><dt>Role</dt><dd>Full-Stack Developer; owned the camera-to-UI integration path</dd></div>
+      <div><dt>Timeline</dt><dd>Capstone (ECE 8010), Memorial University, 2024–2025</dd></div>
+      <div><dt>Team</dt><dd>Collaborative engineering team</dd></div>
+      <div><dt>Tech</dt><dd>Electron, React, TypeScript, C++, Firebase, Azure Kinect SDK, Orbbec Femto Mega</dd></div>
+    </dl>
+    <div class="cs-hero__media">
+      <img src="images/projects/LiveTracking-1280.webp" srcset="images/projects/LiveTracking-640.webp 640w, images/projects/LiveTracking-1280.webp 1280w" sizes="(min-width: 74rem) 1120px, 92vw" width="1280" height="714" fetchpriority="high" alt="FitLens live tracking screen: a person mid-squat with a skeleton drawn over the camera view, knee, hip and trunk angle readouts, and the feedback &quot;Keep your chest more upright&quot;, labelled &quot;Real-Time Tracking and Feedback&quot;">
     </div>
-</section>
+  </div>
+</header>
 
-    <!-- Project Achievements & Challenges -->
-    <section>
-        <div class="container">
-            <h2>Project Achievements & Challenges</h2>
-            <div class="overview-grid">
-                <div>
-                    <h3 style="color: var(--secondary-color); margin-bottom: 1rem;">Key Achievements</h3>
-                    <ul style="margin-left: 1.5rem; line-height: 1.8;">
-                        <li><strong>Accurate body position detection:</strong> Achieved with acceptable precision for the intended use case using Orbbec Femto Mega</li>
-                        <li><strong>Multiple anatomical angles:</strong> Exceeded the goal by incorporating 4 key angles (knee, hip, trunk, and pelvic tilt)</li>
-                        <li><strong>Accurate analysis and feedback:</strong> Achieved high degree of accuracy providing trustworthy, reliable feedback</li>
-                        <li><strong>User-friendly feedback:</strong> Confirmed through user testing - simple but effective feedback system</li>
-                        <li><strong>Real-time performance:</strong> Minimal latency processing with multi-threaded architecture</li>
-                        <li><strong>Cloud integration:</strong> Successful Firebase implementation for multi-device access</li>
-                    </ul>
-                </div>
-                <div>
-                    <h3 style="color: var(--accent-color); margin-bottom: 1rem;">Technical Challenges</h3>
-                    <ul style="margin-left: 1.5rem; line-height: 1.8;">
-                        <li><strong>Camera firmware complexity:</strong> Required Ubuntu 24 for firmware updates but Windows for Azure SDK compatibility, necessitating dual-boot approach</li>
-                        <li><strong>SDK integration:</strong> Complexity of integrating with Azure Kinect SDK created significant development challenges</li>
-                        <li><strong>Single exercise focus:</strong> Due to time constraints, detailed analysis implemented for squats only</li>
-                        <li><strong>Setup complexity:</strong> Current implementation requires technical knowledge for initial setup</li>
-                        <li><strong>Operating system compatibility:</strong> Dual-boot requirement complicated development workflow</li>
-                    </ul>
-                </div>
-            </div>
-        </div>
+<div class="wrap cs-layout">
+  <nav class="toc" aria-label="On this page" data-spy>
+    <ol>
+      <li><a href="#overview">Overview</a></li>
+      <li><a href="#role">My role</a></li>
+      <li><a href="#architecture">Architecture</a></li>
+      <li><a href="#decisions">Key decisions</a></li>
+      <li><a href="#dual-boot">The Ubuntu/Windows problem</a></li>
+      <li><a href="#results">Results and limits</a></li>
+      <li><a href="#screens">Screens and documents</a></li>
+    </ol>
+  </nav>
+  <div class="cs-body">
+    <section id="overview" aria-labelledby="overview-h">
+      <h2 id="overview-h">Overview</h2>
+      <div class="prose">
+        <p>FitLens is a desktop application (Electron, React, TypeScript) backed by a multi-threaded C++ backend. A 3D depth camera tracks a person's body, and the app gives feedback while they exercise.</p>
+        <p>Each frame produces an analysis state: the movement phase (standing, descent, bottom, ascent), knee, hip and trunk angles, range of motion, and velocity. Detailed analysis exists for squats only, because of time constraints.</p>
+        <ul>
+          <li>Live camera feed with a skeletal overlay and real-time angle display.</li>
+          <li>Joint angles for knee flexion, hip flexion, trunk angle and pelvic tilt, each with a confidence score.</li>
+          <li>Form-correction guidance with visual and audio cues.</li>
+          <li>Local recordings (video plus JSON of skeleton, angles and timestamps) and cloud recordings.</li>
+          <li>Multi-user accounts, with recordings available across devices.</li>
+        </ul>
+      </div>
     </section>
 
-    <!-- Links -->
-    <section class="cta-section">
-        <div class="container">
-            <h2>Learn More</h2>
-            <p style="font-size: 1.1rem; max-width: 600px; margin: 0 auto;">View the final capstone presentation and report for a detailed walkthrough of the FitLens system, its architecture, implementation, and results.</p>
-            <div class="cta-buttons">
-                <a href="/PDFs/REVISIONS FitLens - Final Presentation.pdf" class="btn btn-primary">View Presentation</a>
-                <a href="/PDFs/FitLens_Final_Report__ECE_8010_docx.pdf" class="btn btn-primary">Read Full Report</a>
-                <a href="index.html#projects" class="btn btn-secondary">Back to Projects</a>
-            </div>
-        </div>
+    <section id="role" aria-labelledby="role-h">
+      <h2 id="role-h">My role</h2>
+      <div class="prose">
+        <p>I owned the full hardware-to-UI integration path: connecting to and streaming from an Orbbec Femto Mega depth camera, using the Azure Kinect SDK for body tracking, and carrying that data through to real-time display in the frontend.</p>
+        <p>The multi-threaded C++ backend (camera handling, data processing, the HTTP server and the named-pipe module, with mutex locks for thread safety) was a shared team effort. I know it end to end, but I did not solely own its core architecture. The team also delivered CI/CD pipelines and automated testing as part of a production-style lifecycle.</p>
+      </div>
     </section>
 
-    <!-- Footer -->
-    <footer>
-        <p>&copy; 2025 Ben Chislett | <a href="index.html">Back to Portfolio</a></p>
-    </footer>
+    <section id="architecture" aria-labelledby="architecture-h">
+      <h2 id="architecture-h">Architecture</h2>
+      <figure class="figure">
+        <div class="diagram" role="region" aria-label="FitLens architecture diagram (scrollable)" tabindex="0">
+          <svg viewBox="0 0 800 380" role="img" aria-labelledby="fl-t fl-d" focusable="false">
+            <title id="fl-t">FitLens architecture</title>
+            <desc id="fl-d">A depth camera feeds a multi-threaded C++ backend. Video frames leave the backend through a named pipe, and control and data go through a REST API. Both reach the Electron and React interface, which syncs with Firebase.</desc>
+            <defs><marker id="fl-arrow" markerWidth="10" markerHeight="10" refX="8" refY="5" orient="auto"><path class="dg-arrow" d="M0 0 L10 5 L0 10 z"/></marker></defs>
+            <rect class="dg-box" x="16" y="150" width="150" height="80" rx="10"/>
+            <text class="dg-text" x="91" y="184" text-anchor="middle">Orbbec Femto Mega</text>
+            <text class="dg-sub" x="91" y="208" text-anchor="middle">3D depth camera</text>
+            <rect class="dg-group" x="220" y="20" width="300" height="340" rx="14"/>
+            <text class="dg-sub" x="236" y="46">C++ backend · multi-threaded</text>
+            <rect class="dg-box" x="240" y="66" width="260" height="52" rx="8"/>
+            <text class="dg-text" x="254" y="88">Camera Handler</text><text class="dg-sub" x="254" y="107">stream, calibrate, record</text>
+            <rect class="dg-box" x="240" y="138" width="260" height="52" rx="8"/>
+            <text class="dg-text" x="254" y="160">Data Processor</text><text class="dg-sub" x="254" y="179">joint angles + confidence</text>
+            <rect class="dg-box" x="240" y="210" width="260" height="52" rx="8"/>
+            <text class="dg-text" x="254" y="232">HTTP Server</text><text class="dg-sub" x="254" y="251">REST control + data API</text>
+            <rect class="dg-box dg-box--accent" x="240" y="282" width="260" height="52" rx="8"/>
+            <text class="dg-text" x="254" y="304">Named Pipe Communication</text><text class="dg-sub" x="254" y="323">high-throughput video</text>
+            <rect class="dg-box dg-box--accent" x="610" y="150" width="174" height="80" rx="10"/>
+            <text class="dg-text" x="697" y="184" text-anchor="middle">Electron + React</text>
+            <text class="dg-sub" x="697" y="208" text-anchor="middle">overlay + angles</text>
+            <rect class="dg-box" x="610" y="20" width="174" height="64" rx="10"/>
+            <text class="dg-text" x="697" y="48" text-anchor="middle">Firebase</text>
+            <text class="dg-sub" x="697" y="68" text-anchor="middle">Firestore · Auth</text>
+            <path class="dg-line" d="M166 190 H196 V92 H240" marker-end="url(#fl-arrow)"/>
+            <path class="dg-line" d="M370 118 V138" marker-end="url(#fl-arrow)"/>
+            <path class="dg-line" d="M370 190 V210" marker-end="url(#fl-arrow)"/>
+            <path class="dg-line dg-line--accent" d="M240 108 H228 V308 H240" marker-end="url(#fl-arrow)"/>
+            <path class="dg-line" d="M500 236 H560 V200 H610" marker-end="url(#fl-arrow)"/>
+            <path class="dg-line dg-line--accent" d="M500 308 H697 V230" marker-end="url(#fl-arrow)"/>
+            <path class="dg-line" d="M697 150 V84" marker-end="url(#fl-arrow)"/>
+            <text class="dg-sub" x="532" y="254">REST API</text>
+            <text class="dg-sub" x="532" y="298">named pipe: video</text>
+            <text class="dg-sub" x="689" y="122" text-anchor="end">sync + login</text>
+          </svg>
+        </div>
+        <figcaption>The depth camera feeds the Camera Handler, which passes frames to the Data Processor. Video frames leave the backend through a named pipe. Control and data go through the HTTP server's REST API. The Electron and React interface consumes both. Firebase (Firestore, Storage and Authentication) handles cloud recordings and accounts.</figcaption>
+      </figure>
+    </section>
+
+    <section id="decisions" aria-labelledby="decisions-h">
+      <h2 id="decisions-h">Key decisions</h2>
+      <ul class="callouts" role="list">
+        <li class="callout"><h3>Split the channels.</h3><p>Named pipes carry the high-performance video stream; a separate REST API carries control and data. Keeping high-throughput traffic apart from control traffic was a deliberate choice.</p></li>
+        <li class="callout"><h3>Carry confidence with every angle.</h3><p>Each measurement (knee flexion, hip flexion, trunk angle, pelvic tilt) is computed with a confidence score.</p></li>
+        <li class="callout"><h3>Put history in the cloud.</h3><p>Firebase Authentication and Firestore give each user secure access to their recordings from more than one device.</p></li>
+      </ul>
+    </section>
+
+    <section id="dual-boot" aria-labelledby="dual-boot-h">
+      <h2 id="dual-boot-h">The Ubuntu/Windows problem</h2>
+      <div class="prose">
+        <p>The camera's firmware could only be updated from Ubuntu 24, but the Azure Kinect SDK the project depended on supported only Windows. I set up and worked within a dual-boot development workflow so that both were possible.</p>
+      </div>
+    </section>
+
+    <section id="results" aria-labelledby="results-h">
+      <h2 id="results-h">Results and limits</h2>
+      <div class="split">
+        <div>
+          <h3>What worked</h3>
+          <ul>
+            <li>Accurate body-position detection for the intended use case.</li>
+            <li>Exceeded the angle goal by adding pelvic tilt, for four angles in total.</li>
+            <li>User testing confirmed the feedback was simple but effective.</li>
+            <li>Real-time performance with minimal latency.</li>
+            <li>Multi-device access through Firebase worked.</li>
+          </ul>
+        </div>
+        <div>
+          <h3>Limits</h3>
+          <ul>
+            <li>Detailed analysis covers squats only.</li>
+            <li>Integrating the Azure Kinect SDK was complex.</li>
+            <li>Setup currently needs technical knowledge.</li>
+          </ul>
+        </div>
+      </div>
+    </section>
+
+    <section id="screens" aria-labelledby="screens-h">
+      <h2 id="screens-h">Screens and documents</h2>
+      <div class="shots">
+        <figure class="shot">
+          <img src="images/projects/RecordingScreen-1280.webp" srcset="images/projects/RecordingScreen-640.webp 640w, images/projects/RecordingScreen-1280.webp 1280w" sizes="(min-width: 64em) 30vw, 92vw" width="1280" height="721" loading="lazy" decoding="async" alt="FitLens recordings screen with a saved squat playback: a skeleton over the video, the current phase (Descent), knee, hip and trunk angle readouts with two feedback messages, and a chart of the angles over time">
+          <figcaption>Recordings screen: a saved squat with its angles and feedback.</figcaption>
+        </figure>
+        <figure class="shot">
+          <img src="images/projects/LoginPage-1280.webp" srcset="images/projects/LoginPage-640.webp 640w, images/projects/LoginPage-1280.webp 1280w" sizes="(min-width: 64em) 30vw, 92vw" width="1280" height="719" loading="lazy" decoding="async" alt="FitLens sign-in page with email and password fields, a Sign In button and a sign-up link">
+          <figcaption>Login, backed by Firebase Authentication.</figcaption>
+        </figure>
+        <figure class="shot">
+          <img src="images/projects/SkeletonOverlay-1100.webp" srcset="images/projects/SkeletonOverlay-640.webp 640w, images/projects/SkeletonOverlay-1100.webp 1100w" sizes="(min-width: 64em) 30vw, 92vw" width="1100" height="618" loading="lazy" decoding="async" alt="A person mid-squat in a squash court with a yellow skeleton of joints and limbs drawn over the video frame, labelled ID 1 and frame 297">
+          <figcaption>Skeletal overlay on the video.</figcaption>
+        </figure>
+      </div>
+      <p><a href="PDFs/REVISIONS%20FitLens%20-%20Final%20Presentation.pdf">Final presentation (PDF)</a></p>
+    </section>
+  </div>
+</div>
+
+<nav class="wrap cs-nav" aria-label="More case studies">
+  <a href="index.html#work"><small>Back</small><strong>All selected work</strong></a>
+  <a href="enginuity.html" rel="next"><small>Next case study</small><strong>Apple-sorting data pipeline</strong></a>
+</nav>
+</main>
+<footer class="site-footer">
+  <div class="wrap footer__grid">
+    <p>© 2026 Ben Chislett · St. John's, NL</p>
+    <ul class="link-row">
+      <li><a href="mailto:bachislett@mun.ca">Email</a></li>
+      <li><a href="https://github.com/BChislett" rel="noopener">GitHub</a></li>
+      <li><a href="https://www.linkedin.com/in/ben-chislett/" rel="noopener">LinkedIn</a></li>
+    </ul>
+  </div>
+</footer>
 </body>
 </html>

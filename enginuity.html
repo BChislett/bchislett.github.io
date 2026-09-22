@@ -1,0 +1,198 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self' 'sha256-opRjTqQ1E5eUpc4SE9v3YoU5wuVpgtqT7zsobCj245Q='; style-src 'self'; img-src 'self' data:; font-src 'self'; connect-src 'self'; base-uri 'none'; form-action 'none'">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Apple-sorting data pipeline: case study | Ben Chislett</title>
+  <meta name="description" content="Case study: an event-driven Node-RED pipeline, MySQL schema and Power BI dashboard that tracked bins across an apple-sorting facility, including a fix for a write race.">
+  <link rel="canonical" href="https://bchislett.github.io/enginuity.html">
+  <meta name="theme-color" content="#fcf9f3" media="(prefers-color-scheme: light)">
+  <meta name="theme-color" content="#0e1116" media="(prefers-color-scheme: dark)">
+  <link rel="icon" href="favicon.svg" type="image/svg+xml">
+  <meta property="og:type" content="website">
+  <meta property="og:site_name" content="Ben Chislett">
+  <meta property="og:title" content="Apple-sorting data pipeline: case study | Ben Chislett">
+  <meta property="og:description" content="Case study: an event-driven Node-RED pipeline, MySQL schema and Power BI dashboard that tracked bins across an apple-sorting facility, including a fix for a write race.">
+  <meta property="og:url" content="https://bchislett.github.io/enginuity.html">
+  <meta property="og:image" content="https://bchislett.github.io/images/og/enginuity.png">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
+  <meta name="twitter:card" content="summary_large_image">
+  <script>try{var t=localStorage.getItem("theme");if(t==="light"||t==="dark")document.documentElement.dataset.theme=t}catch(e){}</script>
+  <link rel="preload" href="fonts/newsreader-latin-wght-normal.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="preload" href="fonts/geist-latin-wght-normal.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="stylesheet" href="css/site.css">
+  <script type="module" src="js/theme.js"></script>
+  <script type="module" src="js/nav.js"></script>
+  <script type="module" src="js/motion.js"></script>
+</head>
+<body>
+<a class="skip-link" href="#main">Skip to content</a>
+<header class="site-header">
+  <div class="wrap site-header__bar">
+    <a class="brand" href="index.html" aria-label="Ben Chislett, home">Ben <span>Chislett</span></a>
+    <nav id="site-nav" class="site-nav" popover aria-label="Primary" data-spy>
+      <ul>
+        <li><a href="index.html#work">Work</a></li>
+        <li><a href="index.html#experience">Experience</a></li>
+        <li><a href="index.html#about">About</a></li>
+        <li><a href="index.html#skills">Skills</a></li>
+        <li><a href="index.html#contact">Contact</a></li>
+        <li><a href="resume.html">Résumé</a></li>
+      </ul>
+    </nav>
+    <button class="theme-toggle" type="button" hidden data-state="system" aria-label="Color theme: auto. Activate to switch."><span aria-hidden="true">◐</span> <span class="theme-toggle__label">Auto</span></button>
+    <button class="menu-btn" type="button" popovertarget="site-nav">Menu</button>
+  </div>
+</header>
+<main id="main" tabindex="-1">
+<header class="cs-hero cs-hero--enginuity">
+  <div class="wrap">
+    <p class="eyebrow"><a href="index.html#work">Selected work</a> / Case study</p>
+    <h1>Apple-sorting data pipeline</h1>
+    <p class="lede">An event-driven pipeline and operations dashboard that let floor engineers and managers see where every bin was, and what was in it, across an apple-sorting facility.</p>
+    <dl class="meta">
+      <div><dt>Role</dt><dd>Automation &amp; Robotics co-op; built the pipeline, schema and dashboard</dd></div>
+      <div><dt>Timeline</dt><dd>Enginuity Inc., Sept – Dec 2022</dd></div>
+      <div><dt>Team</dt><dd>Mechanical and electronics engineers, floor operators and managers</dd></div>
+      <div><dt>Tech</dt><dd>Node-RED, MySQL, Power BI, JSON</dd></div>
+    </dl>
+    <div class="cs-hero__media">
+      <svg viewBox="0 0 800 160" aria-hidden="true" focusable="false">
+        <rect class="sig-node" x="20" y="20" width="150" height="44" rx="8"/><text class="sig-title" x="95" y="48" text-anchor="middle">Scan events</text>
+        <rect class="sig-node" x="20" y="96" width="150" height="44" rx="8"/><text class="sig-title" x="95" y="124" text-anchor="middle">Bin scans</text>
+        <path class="sig-line" d="M170 42 C235 42 235 80 300 80"/><path class="sig-line" d="M170 118 C235 118 235 80 300 80"/>
+        <rect class="sig-node sig-node--accent" x="300" y="58" width="150" height="44" rx="8"/><text class="sig-title" x="375" y="86" text-anchor="middle">Node-RED</text>
+        <path class="sig-line" d="M450 80 H540"/>
+        <rect class="sig-node" x="540" y="58" width="100" height="44" rx="8"/><text class="sig-title" x="590" y="86" text-anchor="middle">MySQL</text>
+        <path class="sig-line" d="M640 80 H680"/>
+        <rect class="sig-node" x="680" y="58" width="100" height="44" rx="8"/><text class="sig-title" x="730" y="86" text-anchor="middle">Power BI</text>
+      </svg>
+    </div>
+  </div>
+</header>
+
+<div class="wrap cs-layout">
+  <nav class="toc" aria-label="On this page" data-spy>
+    <ol>
+      <li><a href="#overview">Overview</a></li>
+      <li><a href="#role">My role</a></li>
+      <li><a href="#pipeline">The pipeline</a></li>
+      <li><a href="#race">The race condition</a></li>
+      <li><a href="#barcodes">Barcodes, with a fallback</a></li>
+      <li><a href="#dashboard">The dashboard</a></li>
+      <li><a href="#collaboration">Working across disciplines</a></li>
+      <li><a href="#context">Deployment context</a></li>
+    </ol>
+  </nav>
+  <div class="cs-body">
+    <section id="overview" aria-labelledby="overview-h">
+      <h2 id="overview-h">Overview</h2>
+      <div class="prose">
+        <p>The facility's scanners produced a JSON payload for every apple: ripeness, bruising and apple type. Separately, floor operators scanned barcodes on storage locations (freezer, truck, main floor) and on the physical bins, which tracked each bin's location in real time.</p>
+        <p>The job was to bring both streams into one database designed for reporting, not just raw storage, and to put the result in front of the people running the floor.</p>
+      </div>
+    </section>
+
+    <section id="role" aria-labelledby="role-h">
+      <h2 id="role-h">My role</h2>
+      <div class="prose">
+        <p>I picked up Node-RED quickly and delivered a production pipeline: the event-driven flows, the relational MySQL schema, and the Power BI dashboard on top of it.</p>
+      </div>
+    </section>
+
+    <section id="pipeline" aria-labelledby="pipeline-h">
+      <h2 id="pipeline-h">The pipeline</h2>
+      <figure class="figure">
+        <div class="diagram" role="region" aria-label="Enginuity pipeline diagram (scrollable)" tabindex="0">
+          <svg viewBox="0 0 800 340" role="img" aria-labelledby="en-t en-d" focusable="false">
+            <title id="en-t">Apple-sorting data pipeline</title>
+            <desc id="en-d">Two independent streams, apple scan events and bin barcode scans, enter two Node-RED flows. Writes from the two flows are serialized, then stored in MySQL and shown in a Power BI dashboard. The serialization point is where a write race between the two flows was fixed.</desc>
+            <defs><marker id="en-arrow" markerWidth="10" markerHeight="10" refX="8" refY="5" orient="auto"><path class="dg-arrow" d="M0 0 L10 5 L0 10 z"/></marker></defs>
+            <rect class="dg-box" x="12" y="80" width="226" height="76" rx="10"/>
+            <text class="dg-text" x="26" y="110">Scan events</text><text class="dg-sub" x="26" y="132">ripeness, bruising, type</text>
+            <rect class="dg-box" x="12" y="214" width="226" height="76" rx="10"/>
+            <text class="dg-text" x="26" y="244">Bin scans</text><text class="dg-sub" x="26" y="266">barcodes: bin + location</text>
+            <rect class="dg-group" x="278" y="60" width="210" height="240" rx="14"/>
+            <text class="dg-sub" x="294" y="84">Node-RED</text>
+            <rect class="dg-box" x="294" y="98" width="178" height="40" rx="8"/><text class="dg-text" x="308" y="123">Scan flow</text>
+            <rect class="dg-box" x="294" y="232" width="178" height="40" rx="8"/><text class="dg-text" x="308" y="257">Bin-location flow</text>
+            <rect class="dg-badge" x="304" y="172" width="158" height="26" rx="13"/>
+            <text class="dg-badge-text" x="383" y="189" text-anchor="middle">serialized writes</text>
+            <rect class="dg-box dg-box--accent" x="548" y="145" width="116" height="80" rx="10"/>
+            <text class="dg-text" x="606" y="181" text-anchor="middle">MySQL</text><text class="dg-sub" x="606" y="203" text-anchor="middle">type + time</text>
+            <rect class="dg-box" x="700" y="145" width="92" height="80" rx="10"/>
+            <text class="dg-text" x="746" y="181" text-anchor="middle">Power BI</text><text class="dg-sub" x="746" y="203" text-anchor="middle">dashboard</text>
+            <path class="dg-line" d="M238 118 H294" marker-end="url(#en-arrow)"/>
+            <path class="dg-line" d="M238 252 H294" marker-end="url(#en-arrow)"/>
+            <path class="dg-line dg-line--accent" d="M383 138 V172"/>
+            <path class="dg-line dg-line--accent" d="M383 198 V232"/>
+            <path class="dg-line" d="M472 118 H510 V169 H548" marker-end="url(#en-arrow)"/>
+            <path class="dg-line" d="M472 252 H510 V201 H548" marker-end="url(#en-arrow)"/>
+            <path class="dg-line" d="M664 185 H700" marker-end="url(#en-arrow)"/>
+            <text class="dg-sub" x="383" y="322" text-anchor="middle">race condition fixed here</text>
+          </svg>
+        </div>
+        <figcaption>Scan events and bin-location scans are two independent streams. Each has its own Node-RED flow. Writes from both are serialized before they reach MySQL, and Power BI reads from the same database. The serialization point is where a write race between the two flows was fixed.</figcaption>
+      </figure>
+      <div class="prose">
+        <p>Node-RED extracted the relevant fields from each scan payload and wrote them to a newly designed, better-organized MySQL database. The schema is keyed by entity type (apple type) and by timestamps (pick time and scan time), so it suits reporting and dashboards rather than only operational storage.</p>
+      </div>
+    </section>
+
+    <section id="race" aria-labelledby="race-h">
+      <h2 id="race-h">The race condition</h2>
+      <div class="prose">
+        <p>The two streams could write to the same record at the same moment. I identified the race and fixed it by serializing the writes inside Node-RED, so one flow completed its write before the other proceeded.</p>
+      </div>
+    </section>
+
+    <section id="barcodes" aria-labelledby="barcodes-h">
+      <h2 id="barcodes-h">Barcodes, with a fallback</h2>
+      <div class="prose">
+        <p>Capturing bin location meant choosing between barcodes, QR codes and manual entry. With an electronics engineer I weighed clean, reliable parsing on the data side against durability and scannability in a cold, high-traffic warehouse.</p>
+        <p>We chose barcodes, with a manual-entry fallback: the code is also printed as plain text beneath the barcode, so a damaged or unreadable label can still be typed in.</p>
+      </div>
+    </section>
+
+    <section id="dashboard" aria-labelledby="dashboard-h">
+      <h2 id="dashboard-h">The dashboard</h2>
+      <div class="prose">
+        <p>I built a Power BI dashboard for floor engineers and facility managers showing bin location, apple-type counts and dwell time. It became a core operational tool for tracking product movement across the facility.</p>
+      </div>
+    </section>
+
+    <section id="collaboration" aria-labelledby="collaboration-h">
+      <h2 id="collaboration-h">Working across disciplines</h2>
+      <div class="prose">
+        <p>I worked directly with mechanical engineers, electrical and electronics engineers, floor operators and management. I explained the Node-RED pipelines and the database structure to non-technical staff using metaphors chosen for each audience.</p>
+      </div>
+    </section>
+
+    <section id="context" aria-labelledby="context-h">
+      <h2 id="context-h">Deployment context</h2>
+      <div class="prose">
+        <p>The pipeline ran on an on-site desktop machine, and the databases were hosted off-site on third-party infrastructure that I did not manage. Development was mostly remote using Git, with on-site visits to test integration against real hardware and scanners before go-live.</p>
+      </div>
+    </section>
+  </div>
+</div>
+
+<nav class="wrap cs-nav" aria-label="More case studies">
+  <a href="fitlens.html" rel="prev"><small>Previous case study</small><strong>FitLens</strong></a>
+  <a href="teleportal.html" rel="next"><small>Next case study</small><strong>Teleportal</strong></a>
+</nav>
+</main>
+<footer class="site-footer">
+  <div class="wrap footer__grid">
+    <p>© 2026 Ben Chislett · St. John's, NL</p>
+    <ul class="link-row">
+      <li><a href="mailto:bachislett@mun.ca">Email</a></li>
+      <li><a href="https://github.com/BChislett" rel="noopener">GitHub</a></li>
+      <li><a href="https://www.linkedin.com/in/ben-chislett/" rel="noopener">LinkedIn</a></li>
+    </ul>
+  </div>
+</footer>
+</body>
+</html>

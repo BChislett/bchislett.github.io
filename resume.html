@@ -1,437 +1,162 @@
-<!DOCTYPE html>
+<!doctype html>
 <html lang="en">
 <head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Ben Chislett - Resume</title>
-    <style>
-        * {
-            margin: 0;
-            padding: 0;
-            box-sizing: border-box;
-        }
-        
-        body {
-            font-family: 'Times New Roman', serif;
-            line-height: 1.3;
-            color: #000;
-            background: white;
-            font-size: 10.5pt;
-        }
-        
-        .resume-container {
-            max-width: 8.5in;
-            margin: 0 auto;
-            padding: 0.5in;
-            background: white;
-            min-height: 11in;
-        }
-        
-        .header {
-            text-align: center;
-            border-bottom: 2px solid #000;
-            padding-bottom: 15pt;
-            margin-bottom: 10pt;
-        }
-        
-        .name {
-            font-size: 24pt;
-            font-weight: bold;
-            margin-bottom: 8pt;
-            letter-spacing: 2pt;
-        }
-        
-        .contact-info {
-            font-size: 11pt;
-            margin-bottom: 4pt;
-        }
-        
-        .contact-line {
-            margin: 2pt 0;
-        }
-        
-        .objective {
-            font-style: italic;
-            font-size: 10pt;
-            margin-top: 4pt;
-        }
-        
-        .section {
-            margin-bottom: 4pt;
-        }
-        
-        .section-title {
-            font-size: 14pt;
-            font-weight: bold;
-            text-transform: uppercase;
-            border-bottom: 1px solid #000;
-            margin-bottom: 10pt;
-            padding-bottom: 2pt;
-        }
-        
-        .experience-item, .education-item {
-            margin-bottom: 8pt;
-            page-break-inside: avoid;
-        }
-        
-        .job-header {
-            margin-bottom: 4pt;
-        }
-        
-        .job-title {
-            font-weight: bold;
-            font-size: 12pt;
-            display: inline;
-        }
-        
-        .company {
-            font-weight: bold;
-            font-style: italic;
-            display: inline;
-            margin-left: 8pt;
-        }
-        
-        .date {
-            float: right;
-            font-weight: bold;
-        }
-        
-        .responsibilities {
-            margin-left: 15pt;
-            margin-top: 4pt;
-        }
-        
-        .responsibilities li {
-            margin-bottom: 1pt;
-            text-align: justify;
-        }
-        
-        .skills-container {
-            display: flex;
-            justify-content: space-between;
-            gap: 20pt;
-        }
-        
-        .skill-column {
-            flex: 1;
-        }
-        
-        .skill-category {
-            margin-bottom: 4pt;
-        }
-        
-        .skill-category h4 {
-            font-weight: bold;
-            font-size: 11pt;
-            margin-bottom: 4pt;
-            text-decoration: underline;
-        }
-        
-        .skill-category ul {
-            margin-left: 15pt;
-        }
-        
-        .skill-category li {
-            margin-bottom: 1pt;
-        }
-        
-        .interests-section {
-            font-size: 10pt;
-        }
-        
-        .interests-content {
-            margin-top: 4pt;
-            text-align: left;
-        }
-        
-        .references {
-            text-align: center;
-            font-style: italic;
-            margin-top: 15pt;
-            font-size: 10pt;
-        }
-        
-        .download-btn {
-            position: fixed;
-            top: 10px;
-            right: 10px;
-            background: #007acc;
-            color: white;
-            padding: 8px 16px;
-            border: none;
-            border-radius: 4px;
-            cursor: pointer;
-            font-size: 12px;
-            font-weight: bold;
-            z-index: 1000;
-        }
-        
-        .download-btn:hover {
-            background: #005fa3;
-        }
-        
-        @media print {
-            @page {
-                margin: 0.5in;
-                size: letter;
-            }
-            
-            body {
-                margin: 0;
-                padding: 0;
-                font-size: 10pt;
-                -webkit-print-color-adjust: exact;
-                print-color-adjust: exact;
-            }
-            
-            .resume-container {
-                margin: 0;
-                padding: 0.2in;
-                max-width: none;
-                width: 100%;
-                min-height: auto;
-            }
-            
-            .download-btn {
-                display: none;
-            }
-            
-            html {
-                margin: 0;
-                padding: 0;
-            }
-            
-            .header {
-                padding-bottom: 4pt;
-                margin-bottom: 4pt;
-            }
-            
-            .name {
-                font-size: 22pt;
-            }
-            
-            .section {
-                margin-bottom: 4pt;
-            }
-            
-            .section-title {
-                font-size: 13pt;
-            }
-            
-            .experience-item, .education-item {
-                margin-bottom: 10pt;
-            }
-            
-            .skills-container {
-                gap: 15pt;
-            }
-            
-            .page-break-avoid {
-                page-break-inside: avoid;
-            }
-        }
-        
-        @media screen {
-            body {
-                background: #f5f5f5;
-                padding: 20px;
-            }
-            
-            .resume-container {
-                box-shadow: 0 0 20px rgba(0,0,0,0.1);
-            }
-        }
-        
-        .compact .section {
-            margin-bottom: 4pt;
-        }
-        
-        .compact .experience-item, .compact .education-item {
-            margin-bottom: 4pt;
-        }
-    </style>
+  <meta charset="utf-8">
+  <meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self' 'sha256-opRjTqQ1E5eUpc4SE9v3YoU5wuVpgtqT7zsobCj245Q='; style-src 'self'; img-src 'self' data:; font-src 'self'; connect-src 'self'; base-uri 'none'; form-action 'none'">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Résumé: Ben Chislett, computer engineer</title>
+  <meta name="description" content="Résumé of Ben Chislett: computer engineering graduate with experience in data pipelines, full-stack TypeScript on AWS, and real-time systems. Available immediately.">
+  <link rel="canonical" href="https://bchislett.github.io/resume.html">
+  <meta name="theme-color" content="#fcf9f3" media="(prefers-color-scheme: light)">
+  <meta name="theme-color" content="#0e1116" media="(prefers-color-scheme: dark)">
+  <link rel="icon" href="favicon.svg" type="image/svg+xml">
+  <meta property="og:type" content="website">
+  <meta property="og:site_name" content="Ben Chislett">
+  <meta property="og:title" content="Résumé: Ben Chislett, computer engineer">
+  <meta property="og:description" content="Résumé of Ben Chislett: computer engineering graduate with experience in data pipelines, full-stack TypeScript on AWS, and real-time systems. Available immediately.">
+  <meta property="og:url" content="https://bchislett.github.io/resume.html">
+  <meta property="og:image" content="https://bchislett.github.io/images/og/resume.png">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
+  <meta name="twitter:card" content="summary_large_image">
+  <script>try{var t=localStorage.getItem("theme");if(t==="light"||t==="dark")document.documentElement.dataset.theme=t}catch(e){}</script>
+  <link rel="preload" href="fonts/newsreader-latin-wght-normal.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="preload" href="fonts/geist-latin-wght-normal.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="stylesheet" href="css/site.css">
+  <script type="module" src="js/theme.js"></script>
+  <script type="module" src="js/nav.js"></script>
+  <script type="module" src="js/motion.js"></script>
 </head>
 <body>
-    <button class="download-btn" onclick="window.print()">📄 Print/Save PDF</button>
-    
-    <div class="resume-container compact">
-        <div class="header">
-            <h1 class="name">BEN CHISLETT</h1>
-            <div class="contact-info">
-                <div class="contact-line">32 Russell Street, St. John's, NL A1A 4E9</div>
-                <div class="contact-line">(709) 689-2373 • <a href="mailto:bachislett@mun.ca">bachislett@mun.ca</a></div>
-            </div>
-            <div class="objective">
-                <strong>Software Developer - Available Immediately</strong><br>
-            </div>
-        </div>
-                <div class="section">
-            <h2 class="section-title">Education</h2>
-            
-            <div class="education-item page-break-avoid">
-                <div class="job-header">
-                    <span class="job-title">Bachelor of Computer Engineering</span>
-                    <span class="company">Memorial University of Newfoundland</span>
-                    <span class="date">2020 - Apr 2025</span>
-                </div>
-                <p style="margin-left: 15pt; margin-top: 2pt;">Faculty of Engineering and Applied Science - Class of 2025</p>
-            </div>
-            
-            <div class="education-item page-break-avoid">
-                <div class="job-header">
-                    <span class="job-title">High School Diploma with Honors</span>
-                    <span class="company">Holy Heart High School</span>
-                    <span class="date">2017 - 2020</span>
-                </div>
-                <p style="margin-left: 15pt; margin-top: 2pt;">French Immersion Certificate - Bilingual (English & French)</p>
-            </div>
-        </div>        
-                <div class="section">
-            <h2 class="section-title">Technical Skills</h2>
-            <div class="skills-container">
-                <div class="skill-column">
-                    <div class="skill-category">
-                        <h4>Full-Stack Development</h4>
-                        <ul>
-                            <li>JavaScript/TypeScript</li>
-                            <li>React</li>
-                            <li>Python & Node.js</li>
-                            <li>RESTful API Design & Integration</li>
-                            <li>HTML5 & CSS</li>
-                        </ul>
-                    </div>
-                    <div class="skill-category">
-                        <h4>Backend & Database</h4>
-                        <ul>
-                            <li>SQL Database Design & Management</li>
-                            <li>Database Optimization & Performance</li>
-                            <li>Backend System Architecture</li>
-                            <li>Web Application Security</li>
-                        </ul>
-                    </div>
-                </div>
-                <div class="skill-column">
-                    <div class="skill-category">
-                        <h4>Development Practices</h4>
-                        <ul>
-                            <li>Agile/Cross-Functional Collaboration</li>
-                            <li>Code Review & Refactoring</li>
-                            <li>Automated Testing & Deployment</li>
-                            <li>Git Version Control</li>
-                            <li>Clean, Maintainable Code</li>
-                            <li>AI-Assisted Development</li>
-                        </ul>
-                    </div>
-                    <div class="skill-category">
-                        <h4>Additional Languages</h4>
-                        <ul>
-                            <li>Java</li>
-                            <li>C#</li>
-                            <li>C++</li>
-                        </ul>
-                    </div>
-                </div>
-            </div>
-        </div>
-        <div class="section">
-            <h2 class="section-title">Professional Experience</h2>
-            
-            <div class="experience-item page-break-avoid">
-                <div class="job-header">
-                    <span class="job-title">Cloud Development Student</span>
-                    <span class="company">Mysa Smart Thermostats</span>
-                    <span class="date">Sept - Dec 2024</span>
-                </div>
-                <ul class="responsibilities">
-                    <li>Built and shipped production features using TypeScript/JavaScript; translated product requirements into working solutions</li>
-                    <li>Collaborated closely with product and engineering teams in Agile environment to deliver outcomes across multiple releases</li>
-                    <li>Conducted code reviews and improved existing systems to maintain codebase health and reliability</li>
-                    <li>Created monitoring dashboards to identify and address performance issues early; reduced system complexity</li>
-                </ul>
-            </div>
-            
-            <div class="experience-item page-break-avoid">
-                <div class="job-header">
-                    <span class="job-title">Software Engineering Student</span>
-                    <span class="company">Lockheed Martin Canada</span>
-                    <span class="date">Jan - Apr 2024</span>
-                </div>
-                <ul class="responsibilities">
-                    <li>Worked in existing large-scale codebase; debugged complex issues and turned unclear requirements into working solutions</li>
-                    <li>Reviewed code and improved system maintainability; provided constructive feedback to team members</li>
-                    <li>Supported production systems through on-call rotation; addressed post-release issues to maintain reliability</li>
-                </ul>
-            </div>
-            
-            <div class="experience-item page-break-avoid">
-                <div class="job-header">
-                    <span class="job-title">Automation and Robotics Co-op Student</span>
-                    <span class="company">Enginuity Inc.</span>
-                    <span class="date">Sept - Dec 2022</span>
-                </div>
-                <ul class="responsibilities">
-                    <li>Built backend applications integrating multiple systems; designed SQL databases with focus on production performance</li>
-                    <li>Identified and addressed technical issues early; improved system reliability through data analysis</li>
-                    <li>Collaborated remotely with distributed team using Git version control; communicated clearly on technical solutions</li>
-                    <li>Created dashboards for data visualization; demonstrated problem-solving ability on real-world production systems</li>
-                </ul>
-            </div>
-        </div>
-                    <div class="experience-item page-break-avoid">
-                <div class="job-header">
-                    <span class="job-title">Game Developer</span>
-                    <span class="company">STEMWorld Educational Services</span>
-                    <span class="date">Jan - Apr 2022</span>
-                </div>
-                <ul class="responsibilities">
-                    <li>Developed educational video game in C# using Unity engine with focus on user experience</li>
-                    <li>Implemented object-oriented game mechanics and interactive UI systems</li>
-                    <li>Managed project timeline and deliverables; gained experience working with design requirements</li>
-                </ul>
-            </div>
-        <div class="section">
-            <h2 class="section-title">Projects & Additional Experience</h2>
-            
-            <div class="experience-item page-break-avoid">
-                <div class="job-header">
-                    <span class="job-title">FitLens - Capstone Project</span>
-                    <span class="date">2024 - 2025</span>
-                </div>  
-                <ul class="responsibilities">
-                    <li>Built full-stack application using TypeScript and React; wrote clean, reliable code across frontend and backend systems</li>
-                    <li>Worked closely with team to shape solutions that were usable and solved the right problems</li>
-                    <li>Implemented automated testing and deployment processes; supported work through post-release fixes</li>
-                    <li>Broke down requirements into clear technical solutions; demonstrated thoughtful use of AI tools for productivity</li>
-                    <li>Collaborated through planning and delivery to keep work aligned; learned from feedback and improved over time</li>
-                </ul>
-            </div>
-            <div class="experience-item page-break-avoid">
-                <div class="job-header">
-                    <span class="job-title">Teleportal - Portal-Based Puzzle Game</span>
-                    <span class="date">2023</span>
-                </div>
-                <ul class="responsibilities">
-                    <li>Developed first-person puzzle game in Unity with C# implementing modular system architecture</li>
-                    <li>Designed and integrated four primary systems (Game World, Level System, Player System, Portal System)</li>
-                    <li>Implemented automated level progression system and optimized performance for real-time rendering</li>
-                </ul>
-            </div>
-        
-            
-            <div class="experience-item page-break-avoid">
-                <div class="job-header">
-                    <span class="job-title">Bartender/Server</span>
-                    <span class="company">Quidi Vidi Brewery</span>
-                    <span class="date">May 2023 - Sept 2025</span>
-                </div>
-                <ul class="responsibilities">
-                    <li>Demonstrated strong communication and collaboration skills in fast-paced environment</li>
-                    <li>Adapted to changing priorities and customer needs; maintained professional service standards</li>
-                </ul>
-            </div>
-        </div>
-    
+<a class="skip-link" href="#main">Skip to content</a>
+<header class="site-header">
+  <div class="wrap site-header__bar">
+    <a class="brand" href="index.html" aria-label="Ben Chislett, home">Ben <span>Chislett</span></a>
+    <nav id="site-nav" class="site-nav" popover aria-label="Primary" data-spy>
+      <ul>
+        <li><a href="index.html#work">Work</a></li>
+        <li><a href="index.html#experience">Experience</a></li>
+        <li><a href="index.html#about">About</a></li>
+        <li><a href="index.html#skills">Skills</a></li>
+        <li><a href="index.html#contact">Contact</a></li>
+        <li><a href="resume.html" aria-current="page">Résumé</a></li>
+      </ul>
+    </nav>
+    <button class="theme-toggle" type="button" hidden data-state="system" aria-label="Color theme: auto. Activate to switch."><span aria-hidden="true">◐</span> <span class="theme-toggle__label">Auto</span></button>
+    <button class="menu-btn" type="button" popovertarget="site-nav">Menu</button>
+  </div>
+</header>
+<main id="main" tabindex="-1">
+<div class="wrap">
+  <div class="resume">
+    <header class="resume__head">
+      <h1>Ben Chislett</h1>
+      <p class="lede">Computer engineer: data pipelines, full-stack TypeScript, and real-time integration. St. John's, NL. Available immediately.</p>
+      <ul class="link-row resume__contact">
+        <li><a href="mailto:bachislett@mun.ca">bachislett@mun.ca</a></li>
+        <li><a href="https://www.linkedin.com/in/ben-chislett/" rel="noopener">linkedin.com/in/ben-chislett</a></li>
+        <li><a href="https://github.com/BChislett" rel="noopener">github.com/BChislett</a></li>
+      </ul>
+      <p class="no-print"><a class="button" href="PDFs/Ben Chislett - Resume.pdf" download="BenChislett-Resume.pdf">Download PDF</a></p>
+    </header>
 
-    </div>
+    <section aria-labelledby="r-summary">
+      <h2 id="r-summary">Summary</h2>
+      <p>Computer engineering graduate (B.Eng., Memorial University of Newfoundland, April 2025) with co-op and internship experience across industrial automation, smart-home cloud development, naval-systems software and game development. Builds event-driven data pipelines, full-stack TypeScript applications on AWS, and real-time hardware integrations. Bilingual in English and French.</p>
+    </section>
+
+    <section aria-labelledby="r-skills">
+      <h2 id="r-skills">Skills</h2>
+      <dl class="facts">
+        <div><dt>Languages</dt><dd>TypeScript, JavaScript, Java, C++, C#, SQL, HTML/CSS</dd></div>
+        <div><dt>Full-stack</dt><dd>React, Electron, AWS, Firebase / GCP, REST APIs, CI/CD</dd></div>
+        <div><dt>Data</dt><dd>Node-RED, MySQL schema design, Power BI, data preparation</dd></div>
+        <div><dt>Real-time</dt><dd>DDS and UDP, depth-camera and sensor integration, multi-threaded C++ (team projects)</dd></div>
+        <div><dt>Practices</dt><dd>Agile/Scrum, code reviews, SOLID and UML, technical documentation, AI-assisted development</dd></div>
+        <div><dt>Tools</dt><dd>Git, SVN, Unity</dd></div>
+      </dl>
+    </section>
+
+    <section aria-labelledby="r-exp">
+      <h2 id="r-exp">Experience</h2>
+      <article class="entry">
+        <div class="entry__head"><h3>Mysa Smart Thermostats · Cloud Development Student</h3><span class="entry__meta">Sept – Dec 2024</span></div>
+        <ul>
+          <li>Built full-stack features in TypeScript and React and shipped them to production on AWS across multiple releases, resolving production issues with the team in real time.</li>
+          <li>Created monitoring dashboards to catch performance issues early; reviewed and improved existing systems and reduced complexity.</li>
+          <li>Used AI-assisted tooling with prompt-engineering techniques to speed delivery while maintaining code quality. Agile/Scrum with Git.</li>
+        </ul>
+      </article>
+      <article class="entry">
+        <div class="entry__head"><h3>Lockheed Martin Canada · Software Engineering Student</h3><span class="entry__meta">Jan – Apr 2024</span></div>
+        <ul>
+          <li>Worked in a large Java codebase on an interface displaying real-time sensor and status data, using DDS publish-subscribe over UDP and weighing latency against reliability.</li>
+          <li>Debugged complex issues, turned unclear requirements into working software, and gave constructive code reviews.</li>
+          <li>Used SVN, Agile/Scrum and structured SDLC practices.</li>
+        </ul>
+      </article>
+      <article class="entry">
+        <div class="entry__head"><h3>Enginuity Inc. · Automation &amp; Robotics Co-op</h3><span class="entry__meta">Sept – Dec 2022</span></div>
+        <ul>
+          <li>Built an event-driven Node-RED pipeline ingesting apple-scan JSON and bin-location barcode scans into a redesigned MySQL database, and fixed a write race between the two streams by serializing writes.</li>
+          <li>Built a Power BI dashboard of bin location, apple-type counts and dwell time that became a core operational tool.</li>
+          <li>Worked with mechanical and electronics engineers, operators and managers; collaborated remotely with Git and tested on site against real hardware.</li>
+        </ul>
+      </article>
+      <article class="entry">
+        <div class="entry__head"><h3>STEMWorld Educational Services · Game Developer Co-op</h3><span class="entry__meta">Jan – Apr 2022</span></div>
+        <ul>
+          <li>Co-built City Saver, an educational Unity/C# game, with a partner; owned the project lifecycle end to end, managing the timeline and deliverables.</li>
+          <li>Built an NPC guide character, vehicles, puzzle systems, task UI and 3D models, and kept a categorized bug-tracking document.</li>
+        </ul>
+      </article>
+      <article class="entry">
+        <div class="entry__head"><h3>Quidi Vidi Brewery/Magnum & Steins · Bartender/Server</h3><span class="entry__meta">May 2023 – Sept 2026</span></div>
+        <ul>
+          <li>Communicated and collaborated in a fast-paced environment; adapted to changing priorities and customer needs.</li>
+        </ul>
+      </article>
+    </section>
+
+    <section aria-labelledby="r-proj">
+      <h2 id="r-proj">Projects</h2>
+      <article class="entry">
+        <div class="entry__head"><h3>FitLens · Capstone, Memorial University</h3><span class="entry__meta">2024 – 2025</span></div>
+        <ul>
+          <li>Desktop app (Electron, React, TypeScript, C++) that tracks exercise form with a 3D depth camera and shows a live skeletal overlay and joint angles. Owned the camera-to-UI integration path (Orbbec Femto Mega, Azure Kinect SDK).</li>
+          <li>Team delivery included Firebase cloud storage and authentication, CI/CD and automated testing.</li>
+        </ul>
+      </article>
+      <article class="entry">
+        <div class="entry__head"><h3>Teleportal · Team of three</h3><span class="entry__meta">2023</span></div>
+        <ul>
+          <li>First-person puzzle game in Unity/C# with portals that preserve position, rotation and momentum; four decoupled systems designed with UML and SOLID principles. Contributed to the portal physics, player movement, world building and physics, and story and game progression.</li>
+        </ul>
+      </article>
+    </section>
+
+    <section aria-labelledby="r-edu">
+      <h2 id="r-edu">Education</h2>
+      <article class="entry">
+        <div class="entry__head"><h3>B.Eng. Computer Engineering · Memorial University of Newfoundland</h3><span class="entry__meta">2020 – Apr 2025</span></div>
+      </article>
+      <article class="entry">
+        <div class="entry__head"><h3>High School Diploma with Honors · Holy Heart High School</h3><span class="entry__meta">2017 – 2020</span></div>
+        <ul><li>French Immersion Certificate.</li></ul>
+      </article>
+    </section>
+  </div>
+</div>
+</main>
+<footer class="site-footer">
+  <div class="wrap footer__grid">
+    <p>© 2026 Ben Chislett · St. John's, NL</p>
+    <ul class="link-row">
+      <li><a href="mailto:bachislett@mun.ca">Email</a></li>
+      <li><a href="https://github.com/BChislett" rel="noopener">GitHub</a></li>
+      <li><a href="https://www.linkedin.com/in/ben-chislett/" rel="noopener">LinkedIn</a></li>
+    </ul>
+  </div>
+</footer>
 </body>
 </html>

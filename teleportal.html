@@ -1,0 +1,224 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self' 'sha256-opRjTqQ1E5eUpc4SE9v3YoU5wuVpgtqT7zsobCj245Q='; style-src 'self'; img-src 'self' data:; font-src 'self'; connect-src 'self'; base-uri 'none'; form-action 'none'">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Teleportal: a portal puzzle game | Ben Chislett</title>
+  <meta name="description" content="Case study: a first-person puzzle game in Unity where portals preserve position, rotation, and momentum, built by a team of three and split into decoupled systems.">
+  <link rel="canonical" href="https://bchislett.github.io/teleportal.html">
+  <meta name="theme-color" content="#fcf9f3" media="(prefers-color-scheme: light)">
+  <meta name="theme-color" content="#0e1116" media="(prefers-color-scheme: dark)">
+  <link rel="icon" href="favicon.svg" type="image/svg+xml">
+  <meta property="og:type" content="website">
+  <meta property="og:site_name" content="Ben Chislett">
+  <meta property="og:title" content="Teleportal: a portal puzzle game | Ben Chislett">
+  <meta property="og:description" content="Case study: a first-person puzzle game in Unity where portals preserve position, rotation, and momentum, built by a team of three and split into decoupled systems.">
+  <meta property="og:url" content="https://bchislett.github.io/teleportal.html">
+  <meta property="og:image" content="https://bchislett.github.io/images/og/teleportal.png">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
+  <meta name="twitter:card" content="summary_large_image">
+  <script>try{var t=localStorage.getItem("theme");if(t==="light"||t==="dark")document.documentElement.dataset.theme=t}catch(e){}</script>
+  <link rel="preload" href="fonts/newsreader-latin-wght-normal.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="preload" href="fonts/geist-latin-wght-normal.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="stylesheet" href="css/site.css">
+  <script type="module" src="js/theme.js"></script>
+  <script type="module" src="js/nav.js"></script>
+  <script type="module" src="js/motion.js"></script>
+</head>
+<body>
+<a class="skip-link" href="#main">Skip to content</a>
+<header class="site-header">
+  <div class="wrap site-header__bar">
+    <a class="brand" href="index.html" aria-label="Ben Chislett, home">Ben <span>Chislett</span></a>
+    <nav id="site-nav" class="site-nav" popover aria-label="Primary" data-spy>
+      <ul>
+        <li><a href="index.html#work">Work</a></li>
+        <li><a href="index.html#experience">Experience</a></li>
+        <li><a href="index.html#about">About</a></li>
+        <li><a href="index.html#skills">Skills</a></li>
+        <li><a href="index.html#contact">Contact</a></li>
+        <li><a href="resume.html">Résumé</a></li>
+      </ul>
+    </nav>
+    <button class="theme-toggle" type="button" hidden data-state="system" aria-label="Color theme: auto. Activate to switch."><span aria-hidden="true">◐</span> <span class="theme-toggle__label">Auto</span></button>
+    <button class="menu-btn" type="button" popovertarget="site-nav">Menu</button>
+  </div>
+</header>
+<main id="main" tabindex="-1">
+<header class="cs-hero cs-hero--teleportal">
+  <div class="wrap">
+    <p class="eyebrow"><a href="index.html#work">Selected work</a> / Case study</p>
+    <h1>Teleportal</h1>
+    <p class="lede">A first-person puzzle game in Unity, inspired by Portal, built around a teleportation system that preserves the player's position, rotation, and momentum.</p>
+    <dl class="meta">
+      <div><dt>Role</dt><dd>Contributor: portal physics, player movement, world building and physics, story and game progression</dd></div>
+      <div><dt>Timeline</dt><dd>School project, 2023</dd></div>
+      <div><dt>Team</dt><dd>Ben Chislett, Ben Andrews, Malcolm Hollett</dd></div>
+      <div><dt>Tech</dt><dd>Unity, C#, UML, SOLID, 3D modelling and design</dd></div>
+    </dl>
+    <div class="cs-hero__media">
+      <img src="images/projects/teleportalImage-1280.webp" srcset="images/projects/teleportalImage-640.webp 640w, images/projects/teleportalImage-1280.webp 1280w" sizes="(min-width: 74rem) 1120px, 92vw" width="1280" height="660" fetchpriority="high" alt="Teleportal in the Unity editor: the Scene and Game views of a white tiled test room with two portals and a capsule player, beside the object hierarchy">
+    </div>
+  </div>
+</header>
+
+<div class="wrap cs-layout">
+  <nav class="toc" aria-label="On this page" data-spy>
+    <ol>
+      <li><a href="#overview">Overview</a></li>
+      <li><a href="#gameplay">Gameplay</a></li>
+      <li><a href="#teleport">Teleporting without losing momentum</a></li>
+      <li><a href="#architecture">Architecture</a></li>
+      <li><a href="#limits">Honest limits</a></li>
+      <li><a href="#vr">VR adaptation</a></li>
+    </ol>
+  </nav>
+  <div class="cs-body">
+    <section id="overview" aria-labelledby="overview-h">
+      <h2 id="overview-h">Overview</h2>
+      <div class="prose">
+        <p>Teleportal is a first-person puzzle game built in Unity with C# by a team of three: me, Ben Andrews and Malcolm Hollett. It is inspired by the Portal games, and its core is a portal system in which the player keeps their position, rotation and momentum when they pass through.</p>
+        <p>I contributed to the portal physics, the player movement, the world building and its physics, and the story and game progression.</p>
+      </div>
+    </section>
+
+    <section id="gameplay" aria-labelledby="gameplay-h">
+      <h2 id="gameplay-h">Gameplay</h2>
+      <div class="prose">
+        <ul>
+          <li>Two portals, red and blue. Only one of each exists at a time, and placing a new one destroys the old one of that colour.</li>
+          <li>Portals can only be placed on valid white surfaces, not black ones.</li>
+          <li>Puzzles use pressure plates and moveable cubes.</li>
+          <li>Press P to pause or reset. A level is complete when the player touches the green platform.</li>
+          <li>Multiple levels plus a bonus test level.</li>
+        </ul>
+      </div>
+    </section>
+
+    <section id="teleport" aria-labelledby="teleport-h">
+      <h2 id="teleport-h">Teleporting without losing momentum</h2>
+      <div class="prose">
+        <p>The hard part was making a teleport feel continuous. The team broke it into three transforms, each handled separately and each using a pair of tracking objects, one at each portal.</p>
+      </div>
+
+      <h3>Position</h3>
+      <figure class="figure">
+        <div class="diagram" role="region" aria-label="Position transform diagram (scrollable)" tabindex="0">
+          <svg viewBox="0 0 800 150" role="img" aria-labelledby="tp-p-t tp-p-d" focusable="false">
+            <title id="tp-p-t">Position transform</title>
+            <desc id="tp-p-d">A fixed tracking object in front of the entry portal maps to a fixed tracking object in front of the exit portal, so the player is placed at the exit object's position.</desc>
+            <defs><marker id="tp-p-arrow" markerWidth="10" markerHeight="10" refX="8" refY="5" orient="auto"><path class="dg-arrow" d="M0 0 L10 5 L0 10 z"/></marker></defs>
+            <rect class="dg-portal" x="40" y="25" width="16" height="100" rx="8"/><text class="dg-sub" x="48" y="144" text-anchor="middle">entry</text>
+            <rect class="dg-box" x="90" y="40" width="200" height="70" rx="10"/><text class="dg-text" x="106" y="70">Entry tracker</text><text class="dg-sub" x="106" y="92">fixed, faces outward</text>
+            <rect class="dg-box dg-box--accent" x="510" y="40" width="200" height="70" rx="10"/><text class="dg-text" x="526" y="70">Exit tracker</text><text class="dg-sub" x="526" y="92">player spawns here</text>
+            <rect class="dg-portal dg-portal--exit" x="744" y="25" width="16" height="100" rx="8"/><text class="dg-sub" x="752" y="144" text-anchor="middle">exit</text>
+            <path class="dg-line" d="M56 75 H90"/><path class="dg-line" d="M710 75 H744"/>
+            <path class="dg-line dg-line--accent" d="M290 75 H510" marker-end="url(#tp-p-arrow)"/>
+            <text class="dg-sub" x="400" y="64" text-anchor="middle">player placed at exit</text>
+          </svg>
+        </div>
+        <figcaption>A fixed object sits in front of each portal, facing outward. Walking into one portal places the player at the position of the object in front of the other.</figcaption>
+      </figure>
+
+      <h3>Rotation</h3>
+      <figure class="figure">
+        <div class="diagram" role="region" aria-label="Rotation transform diagram (scrollable)" tabindex="0">
+          <svg viewBox="0 0 800 150" role="img" aria-labelledby="tp-r-t tp-r-d" focusable="false">
+            <title id="tp-r-t">Rotation transform</title>
+            <desc id="tp-r-d">The entry tracker stores the player's live look-rotation, and that rotation is projected onto the exit tracker, so the player leaves facing the matching direction.</desc>
+            <defs><marker id="tp-r-arrow" markerWidth="10" markerHeight="10" refX="8" refY="5" orient="auto"><path class="dg-arrow" d="M0 0 L10 5 L0 10 z"/></marker></defs>
+            <rect class="dg-portal" x="40" y="25" width="16" height="100" rx="8"/><text class="dg-sub" x="48" y="144" text-anchor="middle">entry</text>
+            <rect class="dg-box" x="90" y="40" width="200" height="70" rx="10"/><text class="dg-text" x="106" y="70">Entry tracker</text><text class="dg-sub" x="106" y="92">stores look-rotation</text>
+            <rect class="dg-box dg-box--accent" x="510" y="40" width="200" height="70" rx="10"/><text class="dg-text" x="526" y="70">Exit tracker</text><text class="dg-sub" x="526" y="92">sets exit direction</text>
+            <rect class="dg-portal dg-portal--exit" x="744" y="25" width="16" height="100" rx="8"/><text class="dg-sub" x="752" y="144" text-anchor="middle">exit</text>
+            <path class="dg-line" d="M56 75 H90"/><path class="dg-line" d="M710 75 H744"/>
+            <path class="dg-line dg-line--accent" d="M290 75 H510" marker-end="url(#tp-r-arrow)"/>
+            <text class="dg-sub" x="400" y="64" text-anchor="middle">rotation projected</text>
+          </svg>
+        </div>
+        <figcaption>The tracking object at the entry portal continuously stores the player's live look-rotation. That rotation is projected in real time onto the tracking object at the exit portal, so the player exits facing the corresponding direction.</figcaption>
+      </figure>
+
+      <h3>Velocity</h3>
+      <figure class="figure">
+        <div class="diagram" role="region" aria-label="Velocity transform diagram (scrollable)" tabindex="0">
+          <svg viewBox="0 0 800 150" role="img" aria-labelledby="tp-v-t tp-v-d" focusable="false">
+            <title id="tp-v-t">Velocity transform</title>
+            <desc id="tp-v-d">The entry tracker moves as the player's velocity dictates, that motion is projected onto the exit tracker, and it is converted back into velocity on exit, which preserves momentum.</desc>
+            <defs><marker id="tp-v-arrow" markerWidth="10" markerHeight="10" refX="8" refY="5" orient="auto"><path class="dg-arrow" d="M0 0 L10 5 L0 10 z"/></marker></defs>
+            <rect class="dg-portal" x="40" y="25" width="16" height="100" rx="8"/><text class="dg-sub" x="48" y="144" text-anchor="middle">entry</text>
+            <rect class="dg-box" x="90" y="40" width="200" height="70" rx="10"/><text class="dg-text" x="106" y="70">Entry tracker</text><text class="dg-sub" x="106" y="92">moves with velocity</text>
+            <rect class="dg-box dg-box--accent" x="510" y="40" width="200" height="70" rx="10"/><text class="dg-text" x="526" y="70">Exit tracker</text><text class="dg-sub" x="526" y="92">read back as velocity</text>
+            <rect class="dg-portal dg-portal--exit" x="744" y="25" width="16" height="100" rx="8"/><text class="dg-sub" x="752" y="144" text-anchor="middle">exit</text>
+            <path class="dg-line" d="M56 75 H90"/><path class="dg-line" d="M710 75 H744"/>
+            <path class="dg-line dg-line--accent" d="M290 75 H510" marker-end="url(#tp-v-arrow)"/>
+            <text class="dg-sub" x="400" y="64" text-anchor="middle">motion projected</text>
+          </svg>
+        </div>
+        <figcaption>The same projection idea, applied to velocity: its x, y and z components are treated as a position offset. The object at the entry portal moves as the velocity dictates, that motion is projected onto the exit-portal object, and it is converted back into velocity on exit. This preserves momentum, for example building speed through a floor portal and launching out of a wall portal.</figcaption>
+      </figure>
+    </section>
+
+    <section id="architecture" aria-labelledby="architecture-h">
+      <h2 id="architecture-h">Architecture</h2>
+      <div class="prose">
+        <p>The game is split into four decoupled systems, each documented with UML class diagrams. The design deliberately applies the Single Responsibility, Open-Closed and Liskov Substitution principles. Levels progress automatically, and rendering performance was optimized for real time.</p>
+      </div>
+      <ul class="chips" aria-label="Systems"><li class="chip">Game World</li><li class="chip">Level System</li><li class="chip">Player System</li><li class="chip">Portal System</li></ul>
+    </section>
+
+    <section id="limits" aria-labelledby="limits-h">
+      <h2 id="limits-h">Honest limits</h2>
+      <div class="split">
+        <div>
+          <h3>Where it falls short</h3>
+          <ul>
+            <li>Placeholder assets: the portal gun is a few cubes and the player is a basic capsule.</li>
+            <li>The portal visuals are flat. The goal was a true doorway look with a smooth transition.</li>
+            <li>A limited number of levels, because of time.</li>
+          </ul>
+        </div>
+        <div>
+          <h3>Where I'd take it</h3>
+          <ul>
+            <li>Better visuals and assets.</li>
+            <li>More levels, and harder ones.</li>
+          </ul>
+        </div>
+      </div>
+    </section>
+
+    <section id="vr" aria-labelledby="vr-h">
+      <h2 id="vr-h">VR adaptation (analysis only, not built)</h2>
+      <div class="prose">
+        <p>We discussed what it would take to bring the game to VR, but did not build it:</p>
+        <ul>
+          <li>Stereo rendering with a portal camera per eye.</li>
+          <li>Motion sickness from instant rotation snaps, mitigated with a fade or a discrete snap-turn.</li>
+          <li>Reconciling the player's physical head-tracked position with the virtual teleport targets.</li>
+          <li>Duplicating the hand and controller representations across portals.</li>
+        </ul>
+      </div>
+    </section>
+  </div>
+</div>
+
+<nav class="wrap cs-nav" aria-label="More case studies">
+  <a href="enginuity.html" rel="prev"><small>Previous case study</small><strong>Apple-sorting data pipeline</strong></a>
+  <a href="homeserver.html" rel="next"><small>Next case study</small><strong>Self-hosted home server</strong></a>
+</nav>
+</main>
+<footer class="site-footer">
+  <div class="wrap footer__grid">
+    <p>© 2026 Ben Chislett · St. John's, NL</p>
+    <ul class="link-row">
+      <li><a href="mailto:bachislett@mun.ca">Email</a></li>
+      <li><a href="https://github.com/BChislett" rel="noopener">GitHub</a></li>
+      <li><a href="https://www.linkedin.com/in/ben-chislett/" rel="noopener">LinkedIn</a></li>
+    </ul>
+  </div>
+</footer>
+</body>
+</html>
