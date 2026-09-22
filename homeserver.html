@@ -1,0 +1,184 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self' 'sha256-opRjTqQ1E5eUpc4SE9v3YoU5wuVpgtqT7zsobCj245Q='; style-src 'self'; img-src 'self' data:; font-src 'self'; connect-src 'self'; base-uri 'none'; form-action 'none'">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Self-hosted home server (TrueNAS) | Ben Chislett</title>
+  <meta name="description" content="Ben Chislett's self-hosted TrueNAS home server: redundant ZFS storage, Docker Compose services, and secure remote access.">
+  <link rel="canonical" href="https://bchislett.github.io/homeserver.html">
+  <meta name="theme-color" content="#fcf9f3" media="(prefers-color-scheme: light)">
+  <meta name="theme-color" content="#0e1116" media="(prefers-color-scheme: dark)">
+  <link rel="icon" href="favicon.svg" type="image/svg+xml">
+  <meta property="og:type" content="website">
+  <meta property="og:site_name" content="Ben Chislett">
+  <meta property="og:title" content="Self-hosted home server (TrueNAS) | Ben Chislett">
+  <meta property="og:description" content="Ben Chislett's self-hosted TrueNAS home server: redundant ZFS storage, Docker Compose services, and secure remote access.">
+  <meta property="og:url" content="https://bchislett.github.io/homeserver.html">
+  <meta property="og:image" content="https://bchislett.github.io/images/og/homeserver.png">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
+  <meta name="twitter:card" content="summary_large_image">
+  <script>try{var t=localStorage.getItem("theme");if(t==="light"||t==="dark")document.documentElement.dataset.theme=t}catch(e){}</script>
+  <link rel="preload" href="fonts/newsreader-latin-wght-normal.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="preload" href="fonts/geist-latin-wght-normal.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="stylesheet" href="css/site.css">
+  <script type="module" src="js/theme.js"></script>
+  <script type="module" src="js/nav.js"></script>
+  <script type="module" src="js/motion.js"></script>
+</head>
+<body>
+<a class="skip-link" href="#main">Skip to content</a>
+<header class="site-header">
+  <div class="wrap site-header__bar">
+    <a class="brand" href="index.html" aria-label="Ben Chislett, home">Ben <span>Chislett</span></a>
+    <nav id="site-nav" class="site-nav" popover aria-label="Primary" data-spy>
+      <ul>
+        <li><a href="index.html#work">Work</a></li>
+        <li><a href="index.html#experience">Experience</a></li>
+        <li><a href="index.html#about">About</a></li>
+        <li><a href="index.html#skills">Skills</a></li>
+        <li><a href="index.html#contact">Contact</a></li>
+        <li><a href="resume.html">Résumé</a></li>
+      </ul>
+    </nav>
+    <button class="theme-toggle" type="button" hidden data-state="system" aria-label="Color theme: auto. Activate to switch."><span aria-hidden="true">◐</span> <span class="theme-toggle__label">Auto</span></button>
+    <button class="menu-btn" type="button" popovertarget="site-nav">Menu</button>
+  </div>
+</header>
+<main id="main" tabindex="-1">
+<header class="cs-hero cs-hero--homeserver">
+  <div class="wrap">
+    <p class="eyebrow"><a href="index.html#work">Selected work</a> / Case study</p>
+    <h1>Self-hosted home server</h1>
+    <p class="lede">A TrueNAS server on a repurposed Dell desktop, with redundant ZFS storage and self-hosted services running in containers.</p>
+    <dl class="meta">
+      <div><dt>Role</dt><dd>Built and run by me</dd></div>
+      <div><dt>Timeline</dt><dd>Personal project, ongoing</dd></div>
+      <div><dt>Team</dt><dd>Solo project</dd></div>
+      <div><dt>Tech</dt><dd>TrueNAS, ZFS, Docker Compose, Linux, Tailscale, Pi-hole, Immich, Ollama, n8n</dd></div>
+    </dl>
+    <div class="cs-hero__media">
+      <svg viewBox="0 0 800 160" aria-hidden="true" focusable="false">
+        <rect class="sig-node" x="20" y="58" width="190" height="44" rx="8"/><text class="sig-title" x="115" y="86" text-anchor="middle">Dell desktop</text>
+        <path class="sig-line" d="M210 80 H305"/>
+        <rect class="sig-node sig-node--accent" x="305" y="58" width="190" height="44" rx="8"/><text class="sig-title" x="400" y="86" text-anchor="middle">TrueNAS · ZFS</text>
+        <path class="sig-line" d="M495 80 H590"/>
+        <rect class="sig-node" x="590" y="58" width="190" height="44" rx="8"/><text class="sig-title" x="685" y="86" text-anchor="middle">Containers</text>
+      </svg>
+    </div>
+  </div>
+</header>
+
+<div class="wrap cs-layout">
+  <nav class="toc" aria-label="On this page" data-spy>
+    <ol>
+      <li><a href="#overview">Overview</a></li>
+      <li><a href="#glance">At a glance</a></li>
+      <li><a href="#storage">Storage and redundancy</a></li>
+      <li><a href="#services">Services and what each does</a></li>
+      <li><a href="#managed">How it's managed</a></li>
+      <li><a href="#learned">What I learned</a></li>
+      <li><a href="#stack">Tech stack</a></li>
+      <li><a href="#remote">Remote access and security</a></li>
+    </ol>
+  </nav>
+  <div class="cs-body">
+    <section id="overview" aria-labelledby="overview-h">
+      <h2 id="overview-h">Overview</h2>
+      <div class="prose">
+        <p>This is a server I built and run myself on an old Dell desktop. It runs TrueNAS Community Edition with a redundant ZFS storage pool and a set of self-hosted apps and services. It has been running reliably, and I use it every day for backups, photo storage, network-wide DNS, and as a place to experiment with automation and local AI models. I built it because I wanted absolute control, privacy, and centralized management over my digital life without relying on recurring cloud subscriptions, along with local backups and local AI models.</p>
+      </div>
+    </section>
+
+    <section id="glance" aria-labelledby="glance-h">
+      <h2 id="glance-h">At a glance</h2>
+      <dl class="facts">
+          <div><dt>Operating system</dt><dd>TrueNAS Community Edition 25.04</dd></div>
+          <div><dt>Hardware</dt><dd>Repurposed Dell desktop, Intel Core i7-7700K @ 4.20 GHz, 31.2 GiB RAM</dd></div>
+          <div><dt>Storage</dt><dd>ZFS pool, 2 disks in a single vdev (mirror) with redundancy, over 2 TiB free</dd></div>
+          <div><dt>Health</dt><dd>Pool online, 0 disk errors, ZFS scrub completed successfully</dd></div>
+          <div><dt>Load</dt><dd>About 6% average CPU while running the full service stack</dd></div>
+          <div><dt>Remote access</dt><dd>Enabled for personal use, through Tailscale</dd></div>
+        </dl>
+    </section>
+
+    <section id="storage" aria-labelledby="storage-h">
+      <h2 id="storage-h">Storage and redundancy</h2>
+      <div class="prose">
+        <ul>
+          <li>Storage runs on ZFS, which checksums data to detect corruption and supports regular scrubs to check the pool's health.</li>
+          <li>The pool is a mirror across 2 disks in a single vdev, so it keeps working if a disk fails.</li>
+          <li>Redundancy protects against disk failure, not against accidental deletion, corruption, or loss of the whole machine.</li>
+        </ul>
+      </div>
+    </section>
+
+    <section id="services" aria-labelledby="services-h">
+      <h2 id="services-h">Services and what each does</h2>
+      <dl class="facts">
+          <div><dt>Immich</dt><dd>Self-hosted photo and video backup and management</dd></div>
+          <div><dt>Pi-hole</dt><dd>Network-wide DNS-level ad and tracker blocking</dd></div>
+          <div><dt>Tailscale</dt><dd>Mesh VPN for private connections to the server</dd></div>
+          <div><dt>code-server</dt><dd>VS Code in the browser, running on the server</dd></div>
+          <div><dt>Dockge</dt><dd>Web UI for managing Docker Compose stacks</dd></div>
+          <div><dt>Gotify</dt><dd>Self-hosted push notification server</dd></div>
+          <div><dt>Ollama</dt><dd>Runs large language models locally on the server</dd></div>
+          <div><dt>n8n</dt><dd>Workflow automation</dd></div>
+        </dl>
+    </section>
+
+    <section id="managed" aria-labelledby="managed-h">
+      <h2 id="managed-h">How it's managed</h2>
+      <div class="prose">
+        <ul>
+          <li>Apps are installed and managed through the TrueNAS Apps system.</li>
+          <li>Additional services run as Docker Compose stacks managed with Dockge.</li>
+          <li>The Compose configurations use good habits: pinned image sources (linuxserver.io images), a dedicated non-root user ID (UID/GID 568) so services don't run as root, timezone settings, configuration and data kept in volumes on the storage pool, explicit published ports, and restart: unless-stopped so services recover after a reboot.</li>
+        </ul>
+      </div>
+    </section>
+
+    <section id="learned" aria-labelledby="learned-h">
+      <h2 id="learned-h">What I learned</h2>
+      <div class="prose">
+        <ul>
+          <li>Redundancy and backups solve different problems, and a proper setup needs both.</li>
+          <li>Running containers with Compose makes services easy to reproduce, update, and roll back.</li>
+          <li>Running a system continuously means thinking about updates, monitoring, and what happens when something fails, not just getting it working once.</li>
+        </ul>
+      </div>
+    </section>
+
+    <section id="stack" aria-labelledby="stack-h">
+      <h2 id="stack-h">Tech stack</h2>
+      <ul class="chips" aria-label="Technologies"><li class="chip">TrueNAS Community Edition</li><li class="chip">ZFS</li><li class="chip">Docker</li><li class="chip">Docker Compose</li><li class="chip">Dockge</li><li class="chip">Immich</li><li class="chip">Pi-hole</li><li class="chip">Tailscale</li><li class="chip">code-server</li><li class="chip">Gotify</li><li class="chip">Ollama</li><li class="chip">n8n</li><li class="chip">Linux</li></ul>
+    </section>
+
+    <section id="remote" aria-labelledby="remote-h">
+      <h2 id="remote-h">Remote access and security</h2>
+      <div class="prose">
+        <p>I access the server remotely through Tailscale, a WireGuard-based mesh VPN. Nothing on the server is published to the public internet: the TrueNAS web interface and my services are reachable only from devices signed into my private Tailscale network.</p>
+        <p>Sign-in to Tailscale is protected with two-factor authentication.</p>
+      </div>
+    </section>
+  </div>
+</div>
+
+<nav class="wrap cs-nav" aria-label="More case studies">
+  <a href="teleportal.html" rel="prev"><small>Previous case study</small><strong>Teleportal</strong></a>
+  <a href="index.html#work"><small>Back</small><strong>All selected work</strong></a>
+</nav>
+</main>
+<footer class="site-footer">
+  <div class="wrap footer__grid">
+    <p>© 2026 Ben Chislett · St. John's, NL</p>
+    <ul class="link-row">
+      <li><a href="mailto:bachislett@mun.ca">Email</a></li>
+      <li><a href="https://github.com/BChislett" rel="noopener">GitHub</a></li>
+      <li><a href="https://www.linkedin.com/in/ben-chislett/" rel="noopener">LinkedIn</a></li>
+    </ul>
+  </div>
+</footer>
+</body>
+</html>

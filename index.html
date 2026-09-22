@@ -1,736 +1,358 @@
-<!DOCTYPE html>
+<!doctype html>
 <html lang="en">
 <head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Ben Chislett - Software Developer Portfolio</title>
-    <style>
-        * {
-            margin: 0;
-            padding: 0;
-            box-sizing: border-box;
-        }
-
-        :root {
-            --primary-color: #2c3e50;
-            --secondary-color: #3498db;
-            --accent-color: #e74c3c;
-            --text-color: #333;
-            --light-bg: #ecf0f1;
-            --white: #ffffff;
-            --dark: #1a1a1a;
-            --transition: all 0.3s ease;
-        }
-
-        html {
-            scroll-behavior: smooth;
-        }
-
-        body {
-            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
-            line-height: 1.6;
-            color: var(--text-color);
-            background: var(--white);
-        }
-
-        /* Navigation */
-        nav {
-            position: fixed;
-            top: 0;
-            width: 100%;
-            background: var(--primary-color);
-            padding: 1rem 0;
-            z-index: 1000;
-            box-shadow: 0 2px 10px rgba(0,0,0,0.1);
-        }
-
-        nav .container {
-            max-width: 1200px;
-            margin: 0 auto;
-            padding: 0 2rem;
-            display: flex;
-            justify-content: space-between;
-            align-items: center;
-        }
-
-        nav .logo {
-            color: var(--white);
-            font-size: 1.5rem;
-            font-weight: bold;
-            text-decoration: none;
-        }
-
-        nav ul {
-            display: flex;
-            list-style: none;
-            gap: 2rem;
-        }
-
-        nav a {
-            color: var(--white);
-            text-decoration: none;
-            font-weight: 500;
-            transition: var(--transition);
-        }
-
-        nav a:hover {
-            color: var(--secondary-color);
-        }
-
-        /* Hero Section */
-        .hero {
-            background: linear-gradient(135deg, var(--primary-color) 0%, var(--secondary-color) 100%);
-            color: var(--white);
-            padding: 150px 2rem 100px;
-            text-align: center;
-            min-height: 100vh;
-            display: flex;
-            align-items: center;
-            justify-content: center;
-        }
-
-        .hero-content h1 {
-            font-size: 3.5rem;
-            margin-bottom: 1rem;
-            animation: fadeInUp 0.8s ease;
-        }
-
-        .hero-content .subtitle {
-            font-size: 1.5rem;
-            margin-bottom: 2rem;
-            opacity: 0.9;
-            animation: fadeInUp 1s ease;
-        }
-
-        .hero-content p {
-            font-size: 1.2rem;
-            margin-bottom: 2rem;
-            max-width: 700px;
-            margin-left: auto;
-            margin-right: auto;
-            animation: fadeInUp 1.2s ease;
-        }
-
-        .cta-buttons {
-            display: flex;
-            gap: 1rem;
-            justify-content: center;
-            flex-wrap: wrap;
-            animation: fadeInUp 1.4s ease;
-        }
-
-        .btn {
-            padding: 12px 30px;
-            border-radius: 5px;
-            text-decoration: none;
-            font-weight: 600;
-            transition: var(--transition);
-            display: inline-block;
-        }
-
-        .btn-primary {
-            background: var(--white);
-            color: var(--primary-color);
-        }
-
-        .btn-primary:hover {
-            transform: translateY(-2px);
-            box-shadow: 0 5px 15px rgba(0,0,0,0.3);
-        }
-
-        .btn-secondary {
-            background: transparent;
-            color: var(--white);
-            border: 2px solid var(--white);
-        }
-
-        .btn-secondary:hover {
-            background: var(--white);
-            color: var(--primary-color);
-        }
-
-        /* Sections */
-        section {
-            padding: 80px 2rem;
-        }
-
-        .container {
-            max-width: 1200px;
-            margin: 0 auto;
-        }
-
-        h2 {
-            font-size: 2.5rem;
-            margin-bottom: 3rem;
-            text-align: center;
-            color: var(--primary-color);
-            position: relative;
-        }
-
-        h2::after {
-            content: '';
-            display: block;
-            width: 80px;
-            height: 4px;
-            background: var(--secondary-color);
-            margin: 20px auto 0;
-        }
-
-        /* About Section */
-        .about {
-            background: var(--light-bg);
-        }
-
-        .about-content {
-            display: grid;
-            grid-template-columns: 1fr 2fr;
-            gap: 3rem;
-            align-items: center;
-        }
-
-        .about-image {
-            text-align: center;
-        }
-
-        .about-image .placeholder {
-            width: 300px;
-            height: 300px;
-            background: linear-gradient(135deg, var(--secondary-color), var(--primary-color));
-            border-radius: 50%;
-            margin: 0 auto;
-            display: flex;
-            align-items: center;
-            justify-content: center;
-            color: var(--white);
-            font-size: 4rem;
-            font-weight: bold;
-            box-shadow: 0 10px 30px rgba(0,0,0,0.2);
-        }
-
-        .about-text p {
-            font-size: 1.1rem;
-            margin-bottom: 1rem;
-            line-height: 1.8;
-        }
-
-        .about-text .highlight {
-            color: var(--secondary-color);
-            font-weight: 600;
-        }
-
-        /* Projects Section */
-        .projects-grid {
-            display: grid;
-            grid-template-columns: repeat(auto-fit, minmax(350px, 1fr));
-            gap: 2rem;
-            margin-top: 2rem;
-        }
-
-        .project-card {
-            background: var(--white);
-            border-radius: 10px;
-            overflow: hidden;
-            box-shadow: 0 5px 15px rgba(0,0,0,0.1);
-            transition: var(--transition);
-            cursor: pointer;
-        }
-
-        .project-card:hover {
-            transform: translateY(-10px);
-            box-shadow: 0 15px 30px rgba(0,0,0,0.2);
-        }
-
-        .project-image {
-            width: 100%;
-            height: 250px;
-            background: black;
-            display: flex;
-            align-items: center;
-            justify-content: center;
-            color: var(--white);
-            font-size: 3rem;
-            font-weight: bold;
-        }
-
-        .project-content {
-            padding: 1.5rem;
-        }
-
-        .project-content h3 {
-            color: var(--primary-color);
-            margin-bottom: 0.5rem;
-            font-size: 1.5rem;
-        }
-
-        .project-content .tech-stack {
-            display: flex;
-            flex-wrap: wrap;
-            gap: 0.5rem;
-            margin: 1rem 0;
-        }
-
-        .tech-tag {
-            background: var(--light-bg);
-            padding: 4px 12px;
-            border-radius: 20px;
-            font-size: 0.85rem;
-            color: var(--primary-color);
-            font-weight: 500;
-        }
-
-        .project-content p {
-            color: var(--text-color);
-            line-height: 1.6;
-        }
-
-        /* Skills Section */
-        .skills {
-            background: var(--light-bg);
-        }
-
-        .skills-grid {
-            display: grid;
-            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
-            gap: 2rem;
-        }
-
-        .skill-category {
-            background: var(--white);
-            padding: 2rem;
-            border-radius: 10px;
-            box-shadow: 0 5px 15px rgba(0,0,0,0.1);
-        }
-
-        .skill-category h3 {
-            color: var(--primary-color);
-            margin-bottom: 1rem;
-            font-size: 1.3rem;
-            display: flex;
-            align-items: center;
-            gap: 0.5rem;
-        }
-
-        .skill-category ul {
-            list-style: none;
-        }
-
-        .skill-category li {
-            padding: 0.5rem 0;
-            border-bottom: 1px solid var(--light-bg);
-            color: var(--text-color);
-        }
-
-        .skill-category li:last-child {
-            border-bottom: none;
-        }
-
-        /* Experience Timeline */
-        .experience-timeline {
-            max-width: 800px;
-            margin: 0 auto;
-            position: relative;
-        }
-
-        .experience-timeline::before {
-            content: '';
-            position: absolute;
-            left: 50%;
-            transform: translateX(-50%);
-            width: 2px;
-            height: 100%;
-            background: var(--secondary-color);
-        }
-
-        .timeline-item {
-            margin-bottom: 3rem;
-            position: relative;
-        }
-
-        .timeline-content {
-            background: var(--white);
-            padding: 1.5rem;
-            border-radius: 10px;
-            box-shadow: 0 5px 15px rgba(0,0,0,0.1);
-            width: 45%;
-            position: relative;
-        }
-
-        .timeline-item:nth-child(odd) .timeline-content {
-            margin-left: auto;
-        }
-
-        .timeline-content h3 {
-            color: var(--primary-color);
-            margin-bottom: 0.5rem;
-        }
-
-        .timeline-content .company {
-            color: var(--secondary-color);
-            font-weight: 600;
-            margin-bottom: 0.5rem;
-        }
-
-        .timeline-content .date {
-            color: #7f8c8d;
-            font-size: 0.9rem;
-            margin-bottom: 1rem;
-        }
-
-        /* Contact Section */
-        .contact {
-            background: var(--primary-color);
-            color: var(--white);
-        }
-
-        .contact h2 {
-            color: var(--white);
-        }
-
-        .contact h2::after {
-            background: var(--white);
-        }
-
-        .contact-content {
-            max-width: 600px;
-            margin: 0 auto;
-            text-align: center;
-        }
-
-        .contact-info {
-            display: flex;
-            flex-direction: column;
-            gap: 1.5rem;
-            margin-top: 2rem;
-        }
-
-        .contact-item {
-            display: flex;
-            align-items: center;
-            justify-content: center;
-            gap: 1rem;
-            font-size: 1.2rem;
-        }
-
-        .contact-item a {
-            color: var(--white);
-            text-decoration: none;
-            transition: var(--transition);
-        }
-
-        .contact-item a:hover {
-            color: var(--secondary-color);
-        }
-
-        /* Footer */
-        footer {
-            background: var(--dark);
-            color: var(--white);
-            text-align: center;
-            padding: 2rem;
-        }
-
-        /* Animations */
-        @keyframes fadeInUp {
-            from {
-                opacity: 0;
-                transform: translateY(30px);
-            }
-            to {
-                opacity: 1;
-                transform: translateY(0);
-            }
-        }
-
-        /* Responsive Design */
-        @media (max-width: 768px) {
-            nav ul {
-                display: none;
-            }
-
-            .hero-content h1 {
-                font-size: 2.5rem;
-            }
-
-            .hero-content .subtitle {
-                font-size: 1.2rem;
-            }
-
-            .about-content {
-                grid-template-columns: 1fr;
-            }
-
-            .about-image .placeholder {
-                width: 200px;
-                height: 200px;
-                font-size: 3rem;
-            }
-
-            .projects-grid {
-                grid-template-columns: 1fr;
-            }
-
-            .experience-timeline::before {
-                left: 0;
-            }
-
-            .timeline-content {
-                width: 100%;
-                margin-left: 2rem !important;
-            }
-
-            h2 {
-                font-size: 2rem;
-            }
-        }
-    </style>
+  <meta charset="utf-8">
+  <meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self' 'sha256-opRjTqQ1E5eUpc4SE9v3YoU5wuVpgtqT7zsobCj245Q='; style-src 'self'; img-src 'self' data:; font-src 'self'; connect-src 'self'; base-uri 'none'; form-action 'none'">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Ben Chislett | Computer engineer, data &amp; real-time systems</title>
+  <meta name="description" content="Computer engineer in St. John's, NL who connects hardware, data, and software: event-driven data pipelines, full-stack TypeScript on AWS, and real-time sensor integration. Available immediately.">
+  <link rel="canonical" href="https://bchislett.github.io/">
+  <meta name="theme-color" content="#fcf9f3" media="(prefers-color-scheme: light)">
+  <meta name="theme-color" content="#0e1116" media="(prefers-color-scheme: dark)">
+  <link rel="icon" href="favicon.svg" type="image/svg+xml">
+  <meta property="og:type" content="website">
+  <meta property="og:site_name" content="Ben Chislett">
+  <meta property="og:title" content="Ben Chislett | Computer engineer, data &amp; real-time systems">
+  <meta property="og:description" content="Computer engineer in St. John's, NL who connects hardware, data, and software: event-driven data pipelines, full-stack TypeScript on AWS, and real-time sensor integration. Available immediately.">
+  <meta property="og:url" content="https://bchislett.github.io/">
+  <meta property="og:image" content="https://bchislett.github.io/images/og/index.png">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
+  <meta name="twitter:card" content="summary_large_image">
+  <script>try{var t=localStorage.getItem("theme");if(t==="light"||t==="dark")document.documentElement.dataset.theme=t}catch(e){}</script>
+  <link rel="preload" href="fonts/newsreader-latin-wght-normal.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="preload" href="fonts/geist-latin-wght-normal.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="stylesheet" href="css/site.css">
+  <script type="module" src="js/theme.js"></script>
+  <script type="module" src="js/nav.js"></script>
+  <script type="module" src="js/motion.js"></script>
+  <script type="application/ld+json">{"@context":"https://schema.org","@type":"Person","name":"Ben Chislett","url":"https://bchislett.github.io/","jobTitle":"Computer Engineer","alumniOf":{"@type":"CollegeOrUniversity","name":"Memorial University of Newfoundland"},"address":{"@type":"PostalAddress","addressLocality":"St. John's","addressRegion":"NL","addressCountry":"CA"},"knowsLanguage":["en","fr"],"sameAs":["https://www.linkedin.com/in/ben-chislett/","https://github.com/BChislett"]}</script>
 </head>
 <body>
-    <!-- Navigation -->
-    <nav>
-        <div class="container">
-            <a href="#" class="logo">BC</a>
-            <ul>
-                <li><a href="#home">Home</a></li>
-                <li><a href="#about">About</a></li>
-                <li><a href="#projects">Projects</a></li>
-                <li><a href="#skills">Skills</a></li>
-                <li><a href="#experience">Experience</a></li>
-                <li><a href="#contact">Contact</a></li>
-                <li><a href="resume.html">Resume</a></li>
-            </ul>
-        </div>
+<a class="skip-link" href="#main">Skip to content</a>
+<header class="site-header">
+  <div class="wrap site-header__bar">
+    <a class="brand" href="index.html" aria-label="Ben Chislett, home">Ben <span>Chislett</span></a>
+    <nav id="site-nav" class="site-nav" popover aria-label="Primary" data-spy>
+      <ul>
+        <li><a href="#work">Work</a></li>
+        <li><a href="#experience">Experience</a></li>
+        <li><a href="#about">About</a></li>
+        <li><a href="#skills">Skills</a></li>
+        <li><a href="#contact">Contact</a></li>
+        <li><a href="resume.html">Résumé</a></li>
+      </ul>
     </nav>
+    <button class="theme-toggle" type="button" hidden data-state="system" aria-label="Color theme: auto. Activate to switch."><span aria-hidden="true">◐</span> <span class="theme-toggle__label">Auto</span></button>
+    <button class="menu-btn" type="button" popovertarget="site-nav">Menu</button>
+  </div>
+</header>
+<main id="main" tabindex="-1">
+<section class="hero">
+  <div class="wrap hero__grid">
+    <div class="hero__copy">
+      <p class="eyebrow">Computer engineer · St. John's, NL · Available immediately</p>
+      <h1>I connect hardware, data, and software into systems people actually use.</h1>
+      <p class="lede">Full-stack and data engineer with real-time systems experience, from apple-sorting floors to naval systems.</p>
+      <p class="hero__sub">Data pipelines · Full-stack TypeScript · Real-time &amp; embedded integration · AI-assisted development</p>
+      <div class="hero__actions">
+        <a class="button" href="#work">See the work</a>
+        <ul class="link-row">
+          <li><a href="mailto:bachislett@mun.ca">Email</a></li>
+          <li><a href="https://github.com/BChislett" rel="noopener">GitHub</a></li>
+          <li><a href="https://www.linkedin.com/in/ben-chislett/" rel="noopener">LinkedIn</a></li>
+          <li><a href="resume.html">Résumé</a></li>
+        </ul>
+      </div>
+    </div>
+    <svg class="signal-art" viewBox="0 0 480 360" aria-hidden="true" focusable="false">
+      <rect class="sig-node" x="20" y="20" width="180" height="64" rx="12"/>
+      <text class="sig-title" x="110" y="48" text-anchor="middle">Sensor</text>
+      <text class="sig-label" x="110" y="68" text-anchor="middle">depth · barcode · DDS</text>
+      <path class="sig-line" d="M110 84 C110 118 240 114 240 148"/>
+      <rect class="sig-node sig-node--accent" x="150" y="148" width="180" height="64" rx="12"/>
+      <text class="sig-title" x="240" y="176" text-anchor="middle">Pipeline</text>
+      <text class="sig-label" x="240" y="196" text-anchor="middle">Node-RED · C++ · MySQL</text>
+      <path class="sig-line" d="M240 212 C240 246 370 242 370 276"/>
+      <rect class="sig-node" x="280" y="276" width="180" height="64" rx="12"/>
+      <text class="sig-title" x="370" y="304" text-anchor="middle">Interface</text>
+      <text class="sig-label" x="370" y="324" text-anchor="middle">React · Electron · BI</text>
+    </svg>
+  </div>
+</section>
 
-    <!-- Hero Section -->
-    <section id="home" class="hero">
-        <div class="hero-content">
-            <h1>Ben Chislett</h1>
-            <div class="subtitle">Software Developer</div>
-            <p>Computer Engineering Graduate passionate about building high-performance systems, real-time graphics, and innovative software solutions.</p>
-            <div class="cta-buttons">
-                <a href="#projects" class="btn btn-primary">View My Work</a>
-                <a href="resume.html" class="btn btn-secondary">View My Resume</a>
-                <a href="#contact" class="btn btn-secondary">Get In Touch</a>
-            </div>
-        </div>
-    </section>
+<section class="section" id="work" aria-labelledby="work-h">
+  <div class="wrap">
+    <div class="section__head">
+      <p class="eyebrow">Selected work</p>
+      <h2 id="work-h">Where the hard part was making separate systems talk</h2>
+      <p class="lede">Four projects, from a depth camera to a factory floor to a home server to a game engine, and the decisions that made each one work.</p>
+    </div>
+    <ul class="cards" role="list">
+      <li class="card-slot card-slot--lead reveal">
+        <article class="card card--lead card--fitlens">
+          <div class="card__media">
+            <img src="images/projects/LiveTracking-1280.webp" srcset="images/projects/LiveTracking-640.webp 640w, images/projects/LiveTracking-1280.webp 1280w" sizes="(min-width: 44rem) 45vw, 92vw" width="1280" height="714" loading="lazy" decoding="async" alt="FitLens live tracking screen: a person mid-squat with a skeleton drawn over the camera view, knee, hip and trunk angle readouts, and the feedback &quot;Keep your chest more upright&quot;, labelled &quot;Real-Time Tracking and Feedback&quot;">
+          </div>
+          <div class="card__body">
+            <p class="eyebrow">Capstone · 2024–2025</p>
+            <h3 class="card__title"><a href="fitlens.html">FitLens: real-time exercise form tracking</a></h3>
+            <p>A desktop app that tracks a body with a 3D depth camera and gives live feedback on joint angles during exercise. I owned the path from the camera to the screen.</p>
+            <ul class="chips" aria-label="Technologies">
+              <li class="chip">Electron</li><li class="chip">React</li><li class="chip">TypeScript</li><li class="chip">C++</li><li class="chip">Firebase</li><li class="chip">Azure Kinect SDK</li>
+            </ul>
+          </div>
+        </article>
+      </li>
+      <li class="card-slot reveal">
+        <article class="card card--enginuity">
+          <div class="card__media">
+            <svg viewBox="0 0 320 180" aria-hidden="true" focusable="false">
+              <rect class="sig-node" x="14" y="22" width="84" height="44" rx="8"/><text class="sig-title" x="56" y="49" text-anchor="middle">scans</text>
+              <rect class="sig-node" x="14" y="114" width="84" height="44" rx="8"/><text class="sig-title" x="56" y="141" text-anchor="middle">bins</text>
+              <path class="sig-line" d="M98 44 C106 44 104 90 112 90"/><path class="sig-line" d="M98 136 C106 136 104 90 112 90"/>
+              <rect class="sig-node sig-node--accent" x="112" y="68" width="96" height="44" rx="8"/><text class="sig-title" x="160" y="95" text-anchor="middle">Node-RED</text>
+              <path class="sig-line" d="M208 90 H222"/>
+              <rect class="sig-node" x="222" y="68" width="84" height="44" rx="8"/><text class="sig-title" x="264" y="95" text-anchor="middle">Power BI</text>
+            </svg>
+          </div>
+          <div class="card__body">
+            <p class="eyebrow">Co-op · 2022</p>
+            <h3 class="card__title"><a href="enginuity.html">Apple-sorting data pipeline</a></h3>
+            <p>An event-driven Node-RED pipeline and Power BI dashboard that tracked every bin across a sorting facility, including a fix for a write race between two data streams.</p>
+            <ul class="chips" aria-label="Technologies"><li class="chip">Node-RED</li><li class="chip">MySQL</li><li class="chip">Power BI</li><li class="chip">JSON</li></ul>
+          </div>
+        </article>
+      </li>
+      <li class="card-slot reveal">
+        <article class="card card--teleportal">
+          <div class="card__media">
+            <img src="images/projects/teleportalImage-1280.webp" srcset="images/projects/teleportalImage-640.webp 640w, images/projects/teleportalImage-1280.webp 1280w" sizes="(min-width: 44rem) 30vw, 92vw" width="1280" height="660" loading="lazy" decoding="async" alt="Teleportal in the Unity editor: a white tiled test room with two portals, shown in the Scene and Game views beside the object hierarchy">
+          </div>
+          <div class="card__body">
+            <p class="eyebrow">School project · 2023</p>
+            <h3 class="card__title"><a href="teleportal.html">Teleportal: portals that keep your momentum</a></h3>
+            <p>A first-person puzzle game in Unity where teleporting preserves position, rotation, and velocity. Built by a team of three.</p>
+            <ul class="chips" aria-label="Technologies"><li class="chip">Unity</li><li class="chip">C#</li><li class="chip">UML</li><li class="chip">SOLID</li></ul>
+          </div>
+        </article>
+      </li>
+      <li class="card-slot reveal">
+        <article class="card card--homeserver">
+          <div class="card__media">
+            <svg viewBox="0 0 320 180" aria-hidden="true" focusable="false">
+              <rect class="sig-node" x="10" y="68" width="92" height="44" rx="8"/><text class="sig-title" x="56" y="95" text-anchor="middle">ZFS pool</text>
+              <path class="sig-line" d="M102 90 H114"/>
+              <rect class="sig-node sig-node--accent" x="114" y="68" width="92" height="44" rx="8"/><text class="sig-title" x="160" y="95" text-anchor="middle">Compose</text>
+              <path class="sig-line" d="M206 90 H218"/>
+              <rect class="sig-node" x="218" y="68" width="92" height="44" rx="8"/><text class="sig-title" x="264" y="95" text-anchor="middle">Services</text>
+            </svg>
+          </div>
+          <div class="card__body">
+            <p class="eyebrow">Personal project</p>
+            <h3 class="card__title"><a href="homeserver.html">Self-hosted home server (TrueNAS)</a></h3>
+            <p>I turned an old Dell desktop into a home server running TrueNAS. It has a redundant ZFS pool and a set of self-hosted services managed with Docker Compose, with remote access set up for personal use.</p>
+            <ul class="chips" aria-label="Technologies"><li class="chip">TrueNAS</li><li class="chip">ZFS</li><li class="chip">Docker Compose</li><li class="chip">Linux</li><li class="chip">Tailscale</li><li class="chip">Pi-hole</li><li class="chip">Immich</li><li class="chip">Ollama</li><li class="chip">n8n</li></ul>
+          </div>
+        </article>
+      </li>
+    </ul>
+  </div>
+</section>
 
-    <!-- About Section -->
-    <section id="about" class="about">
-        <div class="container">
-            <h2>About Me</h2>
-            <div class="about-content">
-                <div class="about-image">
-<img src="images/projects/gradPic.jpg" alt="Ben Chislett" style="width: 300px; height: 300px; border-radius: 50%; object-fit: cover;">                </div>
-                <div class="about-text">
-                    <p>Hi! I'm Ben Chislett, a <span class="highlight">Computer Engineering graduate</span> from Memorial University of Newfoundland, class of 2025.</p>
-                    <p>I specialize in <span class="highlight">Full-Stack Development, C++ development, computer graphics, and high-performance systems</span>. My passion lies in creating efficient, software and full-stack applications that are easy to scale and easy to use.</p>
-                    <p>With experience at companies like <span class="highlight">Mysa Smart Thermostats</span> and <span class="highlight">Lockheed Martin Canada</span>, I've developed reliable backend services, worked with distributed systems, and built real-time graphics applications.</p>
-                    <p>I'm a self-motivated problem solver who thrives in fast-paced environments. When I'm not coding, you'll find me exploring new technologies, working on personal projects, or .</p>
-                    <p><strong>Currently seeking full-time opportunities</strong> where I can leverage my skills in software development, particularly in full-stack, backend or game development.</p>
-                </div>
-            </div>
-        </div>
-    </section>
+<section class="section" id="how" aria-labelledby="how-h">
+  <div class="wrap">
+    <div class="section__head">
+      <p class="eyebrow">How I work</p>
+      <h2 id="how-h">Decisions I would make again</h2>
+    </div>
+    <ul class="callouts" role="list">
+      <li class="callout reveal">
+        <h3>Serialize the writes.</h3>
+        <p>Two independent data flows could write the same database record at once. I diagnosed the race and serialized the writes in Node-RED so one flow finished before the other began.</p>
+        <a href="enginuity.html#race">How the fix works</a>
+      </li>
+      <li class="callout reveal">
+        <h3>Choose latency on purpose.</h3>
+        <p>On a naval-systems interface, real-time data moved over DDS on UDP: best-effort delivery and no guaranteed ordering in exchange for low latency. For high-frequency updates, that is the right trade.</p>
+      </li>
+      <li class="callout reveal">
+        <h3>Design for the warehouse floor.</h3>
+        <p>Bin locations had to scan reliably in a cold, busy warehouse. With an electronics engineer I chose barcodes with a printed manual-entry fallback under each one.</p>
+        <a href="enginuity.html#barcodes">Why barcodes</a>
+      </li>
+      <li class="callout reveal">
+        <h3>Separate the traffic.</h3>
+        <p>In FitLens, high-throughput video runs over named pipes while control and data use a REST API, so the two kinds of traffic don't compete.</p>
+        <a href="fitlens.html#architecture">See the architecture</a>
+      </li>
+    </ul>
+  </div>
+</section>
 
-    <!-- Projects Section -->
-    <section id="projects">
-        <div class="container">
-            <h2>Featured Projects</h2>
-            <div class="projects-grid">
+<section class="section" id="experience" aria-labelledby="experience-h">
+  <div class="wrap">
+    <div class="section__head">
+      <p class="eyebrow">Experience</p>
+      <h2 id="experience-h">Four co-op and internship terms, four different systems</h2>
+    </div>
+    <ol class="timeline" role="list">
+      <li class="role reveal">
+        <h3>Mysa Smart Thermostats</h3>
+        <p class="role__meta">Cloud Development Student · <time datetime="2024-09">Sept 2024</time> – <time datetime="2024-12">Dec 2024</time></p>
+        <p>Shipped full-stack TypeScript features to production on AWS within an Agile team.</p>
+        <ul class="chips" aria-label="Technologies"><li class="chip">TypeScript</li><li class="chip">React</li><li class="chip">AWS</li><li class="chip">Git</li><li class="chip">Agile/Scrum</li></ul>
+        <details>
+          <summary>Highlights</summary>
+          <ul>
+            <li>Built frontend and backend features in TypeScript and React, turning product requirements into working solutions.</li>
+            <li>Shipped production code through the complete lifecycle on AWS across multiple releases, and worked with the team to surface and resolve production issues in real time.</li>
+            <li>Created monitoring dashboards to catch performance issues early, and reduced system complexity in existing code through reviews and improvements.</li>
+            <li>Used AI-assisted tooling with prompt-engineering techniques to speed up delivery while keeping code quality up.</li>
+          </ul>
+        </details>
+      </li>
+      <li class="role reveal">
+        <h3>Lockheed Martin Canada</h3>
+        <p class="role__meta">Software Engineering Student · <time datetime="2024-01">Jan 2024</time> – <time datetime="2024-04">Apr 2024</time></p>
+        <p>Worked on a large-scale Java application for naval systems that displays real-time data from other systems.</p>
+        <ul class="chips" aria-label="Technologies"><li class="chip">Java</li><li class="chip">DDS</li><li class="chip">UDP</li><li class="chip">SVN</li><li class="chip">Agile/Scrum</li></ul>
+        <details>
+          <summary>Highlights</summary>
+          <ul>
+            <li>Worked in an existing large codebase on an interface that displays real-time sensor and status data from other systems.</li>
+            <li>Used DDS as a publish-subscribe layer (named topics, automatic delivery to subscribers, decoupled many-to-many communication) over UDP, and understood the trade-off: best-effort delivery and no guaranteed ordering in exchange for low latency.</li>
+            <li>Debugged complex issues, turned unclear requirements into working software, and gave constructive code reviews.</li>
+            <li>Worked in a precision-critical environment where accurate documentation mattered, which built strong technical-writing habits.</li>
+          </ul>
+        </details>
+      </li>
+      <li class="role reveal">
+        <h3>Enginuity Inc.</h3>
+        <p class="role__meta">Automation &amp; Robotics Co-op · <time datetime="2022-09">Sept 2022</time> – <time datetime="2022-12">Dec 2022</time></p>
+        <p>Built a real-time data pipeline and operations dashboard for an apple-sorting facility.</p>
+        <ul class="chips" aria-label="Technologies"><li class="chip">Node-RED</li><li class="chip">MySQL</li><li class="chip">Power BI</li><li class="chip">JSON</li></ul>
+        <details>
+          <summary>Highlights</summary>
+          <ul>
+            <li>Ingested a JSON payload from every apple scan (ripeness, bruising, apple type) in an event-driven Node-RED pipeline and wrote it to a redesigned MySQL database keyed by apple type and pick/scan timestamps.</li>
+            <li>Merged a second, independent stream from floor operators scanning barcodes on bins and storage locations, and fixed a race between the two by serializing writes.</li>
+            <li>Built a Power BI dashboard of bin location, apple-type counts and dwell time that became a core tool for tracking product movement.</li>
+            <li>Worked with mechanical engineers, an electronics engineer, floor operators and managers, and explained the pipeline to non-technical staff with audience-specific metaphors.</li>
+          </ul>
+        </details>
+        <p><a href="enginuity.html">Read the case study</a></p>
+      </li>
+      <li class="role reveal">
+        <h3>STEMWorld Educational Services</h3>
+        <p class="role__meta">Game Developer Co-op · <time datetime="2022-01">Jan 2022</time> – <time datetime="2022-04">Apr 2022</time></p>
+        <p>Co-built City Saver, an educational Unity game about pollution and waste management, and owned the project lifecycle end to end while co-developing with a partner.</p>
+        <ul class="chips" aria-label="Technologies"><li class="chip">C#</li><li class="chip">Unity</li></ul>
+        <details>
+          <summary>Highlights</summary>
+          <ul>
+            <li>With a partner, Ben Andrews, built a game for young children across four connected levels: city, lake, water treatment facility and farm.</li>
+            <li>Built an NPC guide character, car and boat vehicles with enter/exit animation, puzzle systems (water pump, code lock, clue gathering), task-progress UI and in-game dialogue, and created 3D models.</li>
+            <li>Kept a categorized bug-tracking document run like a production punch list, including consistency fixes such as unifying the vehicle enter/exit keys.</li>
+            <li>Managed the timeline and deliverables and stayed aligned with non-technical stakeholders, translating user needs into working software.</li>
+          </ul>
+        </details>
+      </li>
+    </ol>
+  </div>
+</section>
 
-                <!-- Project 1: FitLens -->
-                <a href="fitlens.html" style="text-decoration: none; color: inherit;">
-                <div class="project-card">
-                    <div class="project-image"><img src="images/projects/FitlensImage.png" alt="FitLens Project" style="width: 100%;  object-fit: cover;"></div>
-                    <div class="project-content">
-                        <h3>FitLens - Fitness Tracking System</h3>
-                        <div class="tech-stack">
-                            <span class="tech-tag">C++</span>
-                            <span class="tech-tag">3D Graphics</span>
-                            <span class="tech-tag">TypeScript</span>
-                            <span class="tech-tag">React</span>
-                            <span class="tech-tag">Electron</span>
-                            <span class="tech-tag">Cloud Integration</span>
-                        </div>
-                        <p>Real-time graphics processing system with 3D depth camera SDK integration (Orbbec, Azure Kinect). Built high-performance multi-threaded architecture
-                             for body tracking and sensor data processing. Displayed a low latency end-to-end full-stack system with realtime feedback and simple, easy to understand
-                             graphics, charts and animations.</p>
-                    </div>
-                </div>
-                </a>
+<section class="section" id="about" aria-labelledby="about-h">
+  <div class="wrap about">
+    <div>
+      <div class="section__head">
+        <p class="eyebrow">About</p>
+        <h2 id="about-h">Comfortable at every layer, from sensor to screen</h2>
+      </div>
+      <div class="prose">
+        <p>I'm a computer engineering graduate from Memorial University of Newfoundland, based in St. John's, NL. My co-op and internship work spans industrial automation, smart-home cloud development, naval-systems software and game development, and that range shows in the projects: event-driven data pipelines, full-stack TypeScript on AWS, and real-time hardware integration.</p>
+        <p>I work comfortably with mechanical and electrical engineers, floor operators and managers, and I explain technical ideas in terms each of them can use. I'm bilingual in English and French, and available immediately.</p>
+      </div>
+      <dl class="facts">
+        <div><dt>Location</dt><dd>St. John's, NL</dd></div>
+        <div><dt>Degree</dt><dd>B.Eng. Computer Engineering, Memorial University of Newfoundland (2020 – Apr 2025)</dd></div>
+        <div><dt>Languages</dt><dd>English and French (French Immersion Certificate)</dd></div>
+        <div><dt>Availability</dt><dd>Immediately</dd></div>
+        <div><dt>Looking for</dt><dd>Full-time roles in full-stack, backend, data and integration, or game development</dd></div>
+      </dl>
+    </div>
+    <img class="about__photo" src="images/projects/gradPic-960.webp" srcset="images/projects/gradPic-480.webp 480w, images/projects/gradPic-960.webp 960w" sizes="(min-width: 52em) 18rem, 70vw" width="960" height="1280" loading="lazy" decoding="async" alt="Portrait of Ben Chislett">
+  </div>
+</section>
 
-                <!-- Project 2: Teleportal Game  -->
-                <div class="project-card">
-                    <div class="project-image"><img src="images/projects/teleportalImage.png" alt="Project Name" style="width: 100%;  object-fit: cover;"></div>
-                    <div class="project-content">
-                        <h3>Teleportal - Portal-Based Puzzle Game</h3>
-                        <div class="tech-stack">
-                            <span class="tech-tag">Unity</span>
-                            <span class="tech-tag">C#</span>
-                            <span class="tech-tag">3D Modelling and Design</span>
-                        </div>
-                        <p>First person puzzle game developed in the Unity Game Engine using C# using insparation from the portal games. Implemented complex portal physics,
-                             teleportation mechanics and a modular system architecture with the game world, level system, player/user system and portal mechanics.</p>
-                    </div>
-                </div>
+<section class="section" id="skills" aria-labelledby="skills-h">
+  <div class="wrap">
+    <div class="section__head">
+      <p class="eyebrow">Skills</p>
+      <h2 id="skills-h">What I work with</h2>
+    </div>
+    <div class="skills">
+      <section class="skill-group reveal" aria-labelledby="sk-1"><h3 id="sk-1">Data &amp; pipelines</h3><ul class="plain-list">
+        <li>Event-driven pipeline design (Node-RED)</li><li>Multi-source data integration</li><li>Concurrency and race-condition handling</li><li>Relational schema design (MySQL) for operations and reporting</li><li>Data preparation and cleaning</li></ul></section>
+      <section class="skill-group reveal" aria-labelledby="sk-2"><h3 id="sk-2">Dashboards &amp; visualization</h3><ul class="plain-list">
+        <li>Power BI</li><li>Real-time UI visualization (skeletal overlay, live joint angles)</li></ul></section>
+      <section class="skill-group reveal" aria-labelledby="sk-3"><h3 id="sk-3">Cloud &amp; full-stack</h3><ul class="plain-list">
+        <li>TypeScript, React, Electron</li><li>AWS (production deployment), Firebase / GCP</li><li>REST API design</li><li>CI/CD and automated testing</li><li>Self-hosting: TrueNAS, ZFS, Docker Compose, Linux</li></ul></section>
+      <section class="skill-group reveal" aria-labelledby="sk-4"><h3 id="sk-4">Real-time &amp; hardware integration</h3><ul class="plain-list">
+        <li>3D depth-camera and sensor integration</li><li>DDS publish-subscribe and UDP transport</li><li>Multi-threaded C++ (team projects)</li><li>Cross-platform SDK and firmware problem solving</li><li>Coursework: embedded systems, digital logic, computer architecture, network communications</li></ul></section>
+      <section class="skill-group reveal" aria-labelledby="sk-5"><h3 id="sk-5">Languages &amp; tools</h3><ul class="plain-list">
+        <li>TypeScript, JavaScript, Java, C++, C#, SQL, HTML/CSS</li><li>Git, SVN</li><li>Node-RED, Unity, Power BI, React, Electron</li></ul></section>
+      <section class="skill-group reveal" aria-labelledby="sk-6"><h3 id="sk-6">Practices</h3><ul class="plain-list">
+        <li>Agile/Scrum, code reviews, SDLC and deployment pipelines</li><li>SOLID principles and UML class diagrams</li><li>Structured bug tracking and QA</li><li>Technical documentation</li><li>AI-assisted development: Claude Code for debugging, refactoring, and feature development with prompt engineering</li></ul></section>
+    </div>
+  </div>
+</section>
 
-                <!-- Placeholder for more projects -->
-                <div class="project-card">
-                    <div class="project-image">+</div>
-                    <div class="project-content">
-                        <h3>More Projects Coming Soon</h3>
-                        <div class="tech-stack">
-                            <span class="tech-tag">AI/ML</span>
-                            <span class="tech-tag">Python</span>
-                            <span class="tech-tag">ASP.NET</span>
-                            <span class="tech-tag">TrueNas</span>
-                            
-                        </div>
-                        <p>Currently working on additional projects with AI Integration, real-time rendering, and home server implementation. Check back soon for updates!</p>
-                    </div>
-                </div>
+<section class="section" id="education" aria-labelledby="education-h">
+  <div class="wrap">
+    <div class="section__head">
+      <p class="eyebrow">Education</p>
+      <h2 id="education-h">Where I studied</h2>
+    </div>
+    <div class="edu">
+      <article>
+        <h3>B.Eng. Computer Engineering</h3>
+        <p class="role__meta">Memorial University of Newfoundland · 2020 – Apr 2025</p>
+        <p>Coursework highlights: embedded systems, digital systems and logic design, computer architecture, network communications. Capstone: <a href="fitlens.html">FitLens</a>.</p>
+      </article>
+      <article>
+        <h3>High School Diploma with Honors</h3>
+        <p class="role__meta">Holy Heart High School · 2017 – 2020</p>
+        <p>French Immersion Certificate; bilingual in English and French.</p>
+      </article>
+    </div>
+  </div>
+</section>
 
-            </div>
-        </div>
-    </section>
-
-    <!-- Skills Section -->
-    <section id="skills" class="skills">
-        <div class="container">
-            <h2>Technical Skills</h2>
-            <div class="skills-grid">
-
-                <div class="skill-category">
-                    <h3>💻 Programming Languages</h3>
-                    <ul>
-                        <li>C++</li>
-                        <li>JavaScript & TypeScript</li>
-                        <li>C# & Java </li>
-                        <li>Python</li>
-                        <li>SQL</li>
-                        <li>HTML/CSS</li>
-                    </ul>
-                </div>
-
-                <div class="skill-category">
-                    <h3>🌐 Web Development</h3>
-                    <ul>
-                        <li>Frontend (React, HTML/CSS)</li>
-                        <li>Backend (Node.js, Express)</li>
-                        <li>RESTful APIs</li>
-                        <li>Database Management (SQL)</li>
-                        <li>Full-Stack Development</li>
-                        <li>Cloud Integration (AWS, GCP)</li>
-
-                    </ul>
-                </div>
-
-                <div class="skill-category">
-                    <h3>⚙️ Development Practices</h3>
-                    <ul>
-                        <li>Performance Optimization</li>
-                        <li>Testing & Automation</li>
-                        <li>Git Version Control</li>
-                        <li>Agile Development</li>
-                        <li>Code Reviews</li>
-                        <li>Continuous Integration/Deployment (CI/CD)</li>
-                    </ul>
-                </div>
-
-                <div class="skill-category">
-                    <h3>🏗️ Software Architecture</h3>
-                    <ul>
-                        <li>Object-Oriented Programming</li>
-                        <li>Multi-threaded Systems</li>
-                        <li>Cross-Platform Development</li>
-                        <li>API Design</li>
-                        <li>Cloud Integration</li>
-                    </ul>
-                </div>
-
-            </div>
-        </div>
-    </section>
-
-    <!-- Experience Section -->
-    <section id="experience">
-        <div class="container">
-            <h2>Professional Experience</h2>
-            <div class="experience-timeline">
-
-                <div class="timeline-item">
-                    <div class="timeline-content">
-                        <h3>Cloud Development Student</h3>
-                        <div class="company">Mysa Smart Thermostats</div>
-                        <div class="date">Sept - Dec 2024</div>
-                        <p>Developed backend services and APIs using TypeScript/JavaScript. Created monitoring systems and dashboards. Collaborated in Agile environment delivering scalable solutions.</p>
-                    </div>
-                </div>
-
-                <div class="timeline-item">
-                    <div class="timeline-content">
-                        <h3>Software Engineering Student</h3>
-                        <div class="company">Lockheed Martin Canada</div>
-                        <div class="date">Jan - Apr 2024</div>
-                        <p>Built Java backend applications for distributed systems. Debugged complex issues and participated in code reviews. Supported system operations with on-call rotation.</p>
-                    </div>
-                </div>
-
-                <div class="timeline-item">
-                    <div class="timeline-content">
-                        <h3>Automation & Robotics Co-op</h3>
-                        <div class="company">Enginuity Inc.</div>
-                        <div class="date">Sept - Dec 2022</div>
-                        <p>Built SQL databases and developed backend integration systems. Analyzed data for optimization opportunities. Collaborated with distributed team using Git.</p>
-                    </div>
-                </div>
-
-                <div class="timeline-item">
-                    <div class="timeline-content">
-                        <h3>Game Developer Co-op</h3>
-                        <div class="company">STEMWorld Educational Services</div>
-                        <div class="date">Jan - Apr 2022</div>
-                        <p>Developed educational game in Unity (C#). Created 3D models and implemented gameplay mechanics. Managed project timeline and remote collaboration.</p>
-                    </div>
-                </div>
-
-            </div>
-        </div>
-    </section>
-
-    <!-- Contact Section -->
-    <section id="contact" class="contact">
-        <div class="container">
-            <h2>Get In Touch</h2>
-            <div class="contact-content">
-                <p style="font-size: 1.2rem; margin-bottom: 2rem;">I'm currently seeking full-time opportunities. Let's connect!</p>
-                <div class="contact-info">
-                    <div class="contact-item">
-                        <span>📧</span>
-                        <a href="mailto:bachislett@mun.ca">bachislett@mun.ca</a>
-                    </div>
-                    <div class="contact-item">
-                        <span>💼</span>
-                        <a href="https://www.linkedin.com/in/ben-chislett/" target="_blank">Linkedin</a>
-                    </div>
-                    <div class="contact-item">
-                        <span>📱</span>
-                        <a href="tel:+17096892373">+1 (709) 689-2373</a>
-                    </div>
-                    <div class="contact-item">
-                        <span>📍</span>
-                        <span>St. John's, NL</span>
-                    </div>
-                    <div class="contact-item">
-                        <span>📄</span>
-                        <a href="resume.html">View Full Resume</a>
-                    </div>
-                </div>
-            </div>
-        </div>
-    </section>
-
-
+<section class="section" id="contact" aria-labelledby="contact-h">
+  <div class="wrap">
+    <div class="section__head">
+      <p class="eyebrow">Contact</p>
+      <h2 id="contact-h">Let's talk</h2>
+      <p class="lede">I'm available immediately for full-time roles. Email is the quickest way to reach me.</p>
+    </div>
+    <ul class="link-row contact__links">
+      <li><a class="button" href="mailto:bachislett@mun.ca">bachislett@mun.ca</a></li>
+      <li><a href="https://www.linkedin.com/in/ben-chislett/" rel="noopener">LinkedIn</a></li>
+      <li><a href="https://github.com/BChislett" rel="noopener">GitHub</a></li>
+    </ul>
+  </div>
+</section>
+</main>
+<footer class="site-footer">
+  <div class="wrap footer__grid">
+    <p>© 2026 Ben Chislett · St. John's, NL</p>
+    <ul class="link-row">
+      <li><a href="mailto:bachislett@mun.ca">Email</a></li>
+      <li><a href="https://github.com/BChislett" rel="noopener">GitHub</a></li>
+      <li><a href="https://www.linkedin.com/in/ben-chislett/" rel="noopener">LinkedIn</a></li>
+    </ul>
+  </div>
+</footer>
 </body>
 </html>
