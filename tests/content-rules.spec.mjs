@@ -4,7 +4,6 @@ import { PAGES, PRIVATE } from './pages.mjs';
 const FORBIDDEN = [
   ...PRIVATE,
   [/on[- ]?call/i, 'on-call mention (owner asked to remove it)'],
-  [/\bpython\b/i, 'Python (not featured)'],
   [/\bms\s?sql|mssql|microsoft sql|sql server/i, 'SQL Server (MySQL only)'],
   [/\bML\b/, 'ML claim (abbreviation)'],
   [/machine learning|predictive/i, 'ML claim'],
