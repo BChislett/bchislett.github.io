@@ -4,7 +4,7 @@ test('hero states the positioning and offers the right links', async ({ page }) 
   await page.goto('/index.html');
   await expect(page.locator('h1')).toHaveText('I connect hardware, data, and software into systems people actually use.');
   await expect(page.locator('.hero .eyebrow')).toContainText('Available immediately');
-  await expect(page.locator('.hero__sub')).toHaveText('Data pipelines · Full-stack TypeScript · Real-time & embedded integration');
+  await expect(page.locator('.hero__sub')).toHaveText('Data pipelines · Full-stack TypeScript · Real-time & embedded integration · AI-assisted development');
   await expect(page.locator('.hero .button')).toHaveAttribute('href', '#work');
   const hrefs = await page.locator('.hero .link-row a').evaluateAll((as) => as.map((a) => a.getAttribute('href')));
   expect(hrefs).toEqual([
@@ -57,7 +57,7 @@ test('mobile: choosing a menu link closes the menu and jumps to the section', as
 test('sections appear in order', async ({ page }) => {
   await page.goto('/index.html');
   const ids = await page.locator('main section[id]').evaluateAll((els) => els.map((e) => e.id));
-  expect(ids).toEqual(['work', 'how', 'experience', 'about', 'skills', 'education', 'contact']);
+  expect(ids).toEqual(['work', 'side', 'how', 'experience', 'about', 'skills', 'education', 'contact']);
 });
 
 test('experience: four roles, newest first, highlights collapsed by default', async ({ page }) => {

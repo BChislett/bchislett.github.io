@@ -160,6 +160,54 @@
   </div>
 </section>
 
+<section class="section" id="side" aria-labelledby="side-h">
+  <div class="wrap">
+    <div class="section__head">
+      <p class="eyebrow">Side projects · 2026</p>
+      <h2 id="side-h">What I build on my own time</h2>
+      <p class="lede">Recent personal projects. Each one started as a written spec and was built phase by phase with Claude Code.</p>
+    </div>
+    <ul class="callouts" role="list">
+      <li class="callout reveal">
+        <p class="eyebrow">Browser game · in development</p>
+        <h3>Honk Hour: a road-building traffic game</h3>
+        <p>Draw curved roads, ramps and roundabouts while traffic runs live, then keep the town moving through rush hour. A deterministic 60-tick simulation routes every car through a lane graph built from Bézier road segments, kept separate from the canvas renderer.</p>
+        <ul class="chips" aria-label="Technologies"><li class="chip">JavaScript</li><li class="chip">Canvas</li><li class="chip">Vite</li><li class="chip">Web Audio</li><li class="chip">Playwright</li></ul>
+      </li>
+      <li class="callout reveal">
+        <p class="eyebrow">Browser game</p>
+        <h3>Loaf Lords: a merge-idle cat game</h3>
+        <p>A mobile-first merge game built for the CrazyGames portal: drag matching cats together to evolve them, earn while away, and prestige for a permanent boost. I tuned the economy with a headless balance simulator and kept the portal's ad SDK behind a single module.</p>
+        <ul class="chips" aria-label="Technologies"><li class="chip">JavaScript</li><li class="chip">Vite</li><li class="chip">Pointer Events</li><li class="chip">CrazyGames SDK</li></ul>
+      </li>
+      <li class="callout reveal">
+        <p class="eyebrow">Content tooling</p>
+        <h3>Story-to-video pipelines</h3>
+        <p>Two pipelines that turn a story idea into narrated, captioned vertical videos for Reels, Shorts and TikTok. One generates scenes with Gemini image models, local text-to-speech and ffmpeg; the other has a team of Claude agents write, draw and animate each part in code with Remotion and SVG.</p>
+        <ul class="chips" aria-label="Technologies"><li class="chip">Remotion</li><li class="chip">React</li><li class="chip">TypeScript</li><li class="chip">ffmpeg</li><li class="chip">Gemini API</li><li class="chip">Claude Code</li></ul>
+      </li>
+      <li class="callout reveal">
+        <p class="eyebrow">Data tool · early</p>
+        <h3>NFL-Answers: questions in plain English, answers from SQL</h3>
+        <p>Ask "what does this defence run on 3rd and long?" and an LLM turns it into one SQL query over a local DuckDB of NFL play-by-play data, then summarizes the rows. Generated SQL is checked to be a single SELECT and run on a read-only connection, with a repair pass when a query fails.</p>
+        <ul class="chips" aria-label="Technologies"><li class="chip">Python</li><li class="chip">DuckDB</li><li class="chip">Parquet</li><li class="chip">Anthropic API</li></ul>
+      </li>
+      <li class="callout reveal">
+        <p class="eyebrow">Web app · 2025</p>
+        <h3>TravelProject: trips on a map and a globe</h3>
+        <p>Replays a journey across Europe and Asia on an animated 2D map or a 3D globe, with play, pause and a scrubber, and notes, photos and tags at every stop. A Flask REST API serves the journey and photo uploads, and an admin page edits locations.</p>
+        <ul class="chips" aria-label="Technologies"><li class="chip">Python</li><li class="chip">Flask</li><li class="chip">Leaflet</li><li class="chip">Three.js</li><li class="chip">JavaScript</li></ul>
+      </li>
+      <li class="callout reveal">
+        <p class="eyebrow">Web app · 2025</p>
+        <h3>Stock market dashboard</h3>
+        <p>A Flask and Dash dashboard that pulls price history from Yahoo Finance and Alpha Vantage and charts it with Plotly, with a fallback data collector when one source fails.</p>
+        <ul class="chips" aria-label="Technologies"><li class="chip">Python</li><li class="chip">Flask</li><li class="chip">Dash</li><li class="chip">Plotly</li><li class="chip">pandas</li></ul>
+      </li>
+    </ul>
+  </div>
+</section>
+
 <section class="section" id="how" aria-labelledby="how-h">
   <div class="wrap">
     <div class="section__head">
@@ -301,7 +349,7 @@
       <section class="skill-group reveal" aria-labelledby="sk-4"><h3 id="sk-4">Real-time &amp; hardware integration</h3><ul class="plain-list">
         <li>3D depth-camera and sensor integration</li><li>DDS publish-subscribe and UDP transport</li><li>Multi-threaded C++ (team projects)</li><li>Cross-platform SDK and firmware problem solving</li><li>Coursework: embedded systems, digital logic, computer architecture, network communications</li></ul></section>
       <section class="skill-group reveal" aria-labelledby="sk-5"><h3 id="sk-5">Languages &amp; tools</h3><ul class="plain-list">
-        <li>TypeScript, JavaScript, Java, C++, C#, SQL, HTML/CSS</li><li>Git, SVN</li><li>Node-RED, Unity, Power BI, React, Electron</li></ul></section>
+        <li>TypeScript, JavaScript, Python, Java, C++, C#, SQL, HTML/CSS</li><li>Git, SVN</li><li>Node-RED, Unity, Power BI, React, Electron</li></ul></section>
       <section class="skill-group reveal" aria-labelledby="sk-6"><h3 id="sk-6">Practices</h3><ul class="plain-list">
         <li>Agile/Scrum, code reviews, SDLC and deployment pipelines</li><li>SOLID principles and UML class diagrams</li><li>Structured bug tracking and QA</li><li>Technical documentation</li><li>AI-assisted development: Claude Code for debugging, refactoring, and feature development with prompt engineering</li></ul></section>
     </div>
