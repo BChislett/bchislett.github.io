@@ -17,6 +17,11 @@ const JOBS = [
   { src: 'SkeletonOverlay.png', widths: [640, 1100] },
   { src: 'teleportalImage.png', widths: [640, 1280] },
   { src: 'gradPic.jpg', widths: [480, 960], quality: 78 },
+  { src: 'HonkHour.png', widths: [640, 1216] },
+  { src: 'LoafLords.png', widths: [640, 1280] },
+  { src: 'StoryPipeline.jpg', widths: [640, 1280], quality: 78 },
+  { src: 'TravelProject.png', widths: [640, 1090] },
+  { src: 'StockDashboard.png', widths: [640, 1280] },
 ];
 
 for (const { src, widths, quality = 80 } of JOBS) {
